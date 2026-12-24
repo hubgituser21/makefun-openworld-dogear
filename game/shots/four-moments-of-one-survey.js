@@ -74,7 +74,7 @@ export function stageMoment(name, journey, layout, query) {
   set.word = (key, fallback) => query.get(key) ?? fallback;
   MOMENTS[name](journey, layout, set);
   if (journey.ending) return;
-  const lens = { cover: [13.2, 1.42, 0.23, 5.6], ride: [18, 1.12, 0.15, 7.6] }[name];
+  const lens = { cover: [14, 1.46, 0.25, 5.6], ride: [24, 1.04, 0.115, 12] }[name];
   if (lens) {
     journey.camera.photo = { back: set('back', lens[0]), lens: set('lens', lens[1]), tilt: set('tilt', lens[2]), side: set('side', lens[3]) };
     if (name === 'ride') journey.camera.yaw = set('look', 1.3);

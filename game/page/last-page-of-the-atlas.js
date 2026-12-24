@@ -59,14 +59,13 @@ export function layLastPage(page, pocket) {
       const { cost, stamps } = ending.survey;
       const rows = [
         [`FOLDS, PAR ${PAR_FOLDS}`, foldsMade],
-        ['SAVED ON FOOT', `${(cost.saved / 1000).toFixed(1)} KM`],
-        [`${measured.roads.length} NEW RED ROADS`, `${(measured.metres / 1000).toFixed(1)} KM`],
+        [`${measured.roads.length} NEW ROADS`, `${(measured.metres / 1000).toFixed(1)} KM`],
         ['SECRETS', `${found.size}/${secrets.length}`],
-        ['TEARS', tears.length],
-        ...heaviest(ledger, 3).map(([says, time]) => [says[0].toUpperCase() + says.slice(1), hours(time)]),
+        [tears.length ? 'TEARS FOR GOOD' : 'SAVED ON FOOT', tears.length || `${(cost.saved / 1000).toFixed(1)} KM`],
+        ...heaviest(ledger, 2).map(([says, time]) => [says.replace(/^the /, '').toUpperCase(), hours(time)]),
       ];
       write(title, ending.title);
-      write(words, `<div class="stamped">${stamps}/${ALL_STAMPS} <span>STAMPS</span></div><p>${ending.text}</p>${rows.map(([what, much]) => `<div class="line"><span>${what}</span><b>${much}</b></div>`).join('')}<p style="margin-top:1em" class="teal">DAY ${ending.day} OF ${DAYS} &nbsp;<kbd>N</kbd>A NEW SHEET</p>`);
+      write(words, `<div class="stamped">${stamps}/${ALL_STAMPS} <span>STAMPS</span></div><p>${ending.text}</p>${rows.map(([what, much]) => `<div class="line"><span>${what}</span><b>${much}</b></div>`).join('')}<p style="margin-top:1em" class="teal">DAY ${ending.day} OF ${DAYS} &nbsp;<kbd>N</kbd>NEW SHEET</p>`);
       const { pen, w, h } = freshCanvas(canvas);
       const scale = Math.min((w * 0.625) / WIDE, (h * 0.8) / DEEP);
       const left = { shut: journey.folds.shut, lift: null };

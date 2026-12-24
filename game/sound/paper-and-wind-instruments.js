@@ -5,7 +5,7 @@ export function tuneUp() {
   const audio = new AudioContext();
   const out = audio.createDynamicsCompressor();
   const loud = audio.createGain();
-  loud.gain.value = 0.7;
+  loud.gain.value = 1.7;
   out.connect(loud).connect(audio.destination);
   const noise = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
   const data = noise.getChannelData(0);

@@ -34,7 +34,7 @@ export function voiceTheFolds({ rustle, note, drone }) {
       }
       if (first.kind === 'road') [392, 523.3, 659.3].forEach((pitch, i) => note({ pitch, seconds: 0.35, level: 0.08, wave: 'square', at: i * 0.13 }));
       if (first.kind === 'tear') for (let i = 0; i < 9; i += 1) rustle({ from: 2200 + i * 260, to: 900, wide: 0.5, seconds: 0.16, level: 0.5, at: i * 0.09 });
-      if (first.kind === 'word') for (let i = 0; i < 5; i += 1) note({ pitch: 240 + ((first.big.charCodeAt(i * 3) || 80) % 12) * 17, seconds: 0.07, level: 0.04, wave: 'sawtooth', at: i * 0.085 });
+      if (first.kind === 'word') for (let i = 0; i < 5; i += 1) note({ pitch: 240 + ((first.big.charCodeAt(i * 3) || 80) % 12) * 17, seconds: 0.08, level: 0.07, wave: 'sawtooth', at: i * 0.085 });
     }
     news = first ?? null;
   };

@@ -16,7 +16,7 @@ export const STAND_ANGLE = 1.0;
 export const BEND_RADIUS = 70;
 export const CURL = 0.00056;
 /** The land stands fully within the first distance of the clip and lies flat beyond the second. */
-export const STAND_REACH = [430, 900];
+export const STAND_REACH = [760, 1250];
 
 const smooth = (from, to, v) => {
   const t = Math.min(1, Math.max(0, (v - from) / (to - from)));

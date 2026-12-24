@@ -26,10 +26,10 @@ if (query.has('shot')) {
 } else {
   const hands = listen(canvas);
   let playing = false;
-  let ears = null;
+  // Opened now, while nobody is waiting; the browser lets it sound once someone has clicked.
+  const ears = listenToTheLand();
   const begin = () => {
     playing = true;
-    ears = listenToTheLand();
     letDown(journey.folds);
     layout.begin();
   };
