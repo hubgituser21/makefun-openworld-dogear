@@ -41,6 +41,6 @@ export function sayWhatGoes(hidden) {
   if (stopped) return STOPS[stopped.id];
   if (hidden.rivers.length > 0) return `${hidden.rivers[0].name.replace(/^The /, 'the ')} runs dry`;
   if (hidden.towns.length > 0) return `${hidden.towns[0].name} is gone`;
-  if (hidden.landmarks.length > 0) return `${hidden.landmarks[0].name.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())} is gone`;
+  if (hidden.landmarks.length > 0) return `${hidden.landmarks[0].name.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/^The /, 'the ')} is gone`;
   return 'nobody will miss it';
 }

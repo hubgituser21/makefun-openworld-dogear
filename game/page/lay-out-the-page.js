@@ -6,7 +6,9 @@ import { ENDINGS } from '../play/endings-from-what-stays-folded.js';
 import { RESIDENTS } from '../play/residents-with-names.js';
 import { ALL_STAMPS } from '../play/stamps-fill-the-atlas.js';
 import { layBigMap } from './big-map-on-the-table.js';
+import { warmTheLittleMap } from '../look/warm-the-press.js';
 import { card } from './cards-on-the-page.js';
+import { drawFoldedMap } from './draw-the-folded-map.js';
 import { layLastPage } from './last-page-of-the-atlas.js';
 import { layLittleMap } from './little-map-folds-too.js';
 import { layNewsCard } from './news-card.js';
@@ -19,6 +21,7 @@ export const contentsLine = (journey) => `${REGIONS.length} COUNTRIES &nbsp; ${A
 
 export function layOutThePage(pocket, journey) {
   const page = document.getElementById('page');
+  warmTheLittleMap(drawFoldedMap, pocket, journey);
   const littleMap = layLittleMap(page, pocket);
   const stampCard = layStampCard(page);
   const news = layNewsCard(page);
@@ -26,8 +29,14 @@ export function layOutThePage(pocket, journey) {
   const bigMap = layBigMap(page, pocket);
   const lastPage = layLastPage(page, pocket);
   let ended = false;
+  const play = [...page.children].filter((element) => !element.hidden);
+  for (const element of play) element.hidden = true;
   return {
     bigMap,
+    /** Lay the cards out when the journey begins. */
+    begin() {
+      for (const element of play) element.hidden = false;
+    },
     /** Bring every card up to date; `now` redraws the little map at once. */
     refresh(dt, now = false) {
       if (journey.ending) {

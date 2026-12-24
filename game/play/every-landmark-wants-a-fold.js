@@ -19,7 +19,10 @@ function leansOverYou(journey, mark) {
   return metresToTheWall(folds, walker) < 110 && Math.abs(walkerAlong - markAlong) < 170 && -metresToTheWall(folds, mark) < 480;
 }
 
-/** asks: what is wrong, on the card. how: the hint a neighbour gives. met: is it answered now? */
+/**
+ * asks: what is wrong, on the card. how: the hint a neighbour gives. met: is it answered now?
+ * ready: could it be answered at all yet; the card does not send anyone there before that.
+ */
 export const PROBLEMS = {
   quillmill: { asks: 'TOO WINDY TO CLIMB', how: 'Stand the land up on the windy side.', done: 'THE QUILLS HOLD STILL', met: (j, m) => windAt(j, m) < 0.24 },
   gnomon: { asks: 'NEEDS SHADE TO BE READ', how: 'Stand the land between it and the sun.', done: 'A FALSE EVENING FALLS', met: (j, m) => isInShade(j, m) },
@@ -34,7 +37,7 @@ export const PROBLEMS = {
   icechoir: { asks: 'SINGS ONLY IN SILENCE', how: 'Put the Signal Horn away in a fold.', done: 'NOW IT SINGS', met: (j) => isTuckedAway(j.folds, placeById('signalhorn').x, placeById('signalhorn').y) },
   skywinch: { asks: 'NEEDS 4 SNOWBALLS OF WEIGHT', how: 'Raise the snowfields beside it.', done: 'THE WINCH IS BALANCED', met: (j, m) => heapBeside(j.loose, j.folds, m, 210, 'snowball') >= 4 },
   keyhole: { asks: 'WHERE IS THE KEY?', how: 'It is drawn on the land to the east. Stand it up.', done: 'THE KEY IS READ', met: (j) => isOnStandingLand(j.folds, j.pictures.key) },
-  sisters: { asks: 'EACH SISTER WANTS A CLIP', how: 'Hold two folds shut at once.', done: 'BOTH SISTERS ARE HELD', met: (j) => j.folds.shut.length >= 2 },
+  sisters: { asks: 'EACH SISTER WANTS A CLIP', how: 'Hold two folds shut at once.', done: 'BOTH SISTERS ARE HELD', ready: (j) => j.clips >= 2, met: (j) => j.folds.shut.length >= 2 },
   oldcrane: { asks: 'NOTHING TO LIFT', how: 'Raise the canyons. Stones come down by themselves.', done: 'THE CRANE HAS A LOAD', met: (j, m) => heapBeside(j.loose, j.folds, m, 210, 'stone') >= 3 },
   pipecliff: { asks: 'PIPES FULL OF RED GUTTER', how: 'Stop the river above the cliff.', done: 'THE PIPES ARE CLEAR', met: (j, m) => isDryBeside(j.water, 1, m) },
   inkwell: { asks: 'THE LAMP IS OUT OF INK', how: 'Raise the marsh. Bottles wash down it.', done: 'THE LAMP IS FILLED', met: (j, m) => heapBeside(j.loose, j.folds, m, 210, 'bottle') >= 3 },
@@ -43,7 +46,7 @@ export const PROBLEMS = {
   ferrybell: { asks: 'THE FERRYMAN CANNOT HEAR', how: 'He lives in Blotting. Bring it within 180 metres.', done: 'THE FERRYMAN HEARS', met: (j) => between(j, 'ferrybell', 'blotting') < 180 },
   blank: { asks: 'SHOWS ONLY ON A FLAT SHEET', how: 'Open every fold and it is there.', done: 'THERE IT IS', met: flatSheet },
   errata: { asks: 'WANTS A LINE PUT RIGHT TWICE', how: 'Fold the same line near it two times.', done: 'CORRECTED TWICE', met: wornBeside },
-  paperweight: { asks: 'TOO LIGHT BY 3 STONES', how: 'Bring three stones in your satchel.', done: 'THE SHEET LIES STILL', met: (j) => j.satchel.stone >= 3, takes: (j) => (j.satchel.stone -= 3) },
+  paperweight: { asks: 'TOO LIGHT BY 3 STONES', how: 'Bring three stones in your satchel.', done: 'THE SHEET LIES STILL', ready: (j) => j.satchel.stone >= 3, met: (j) => j.satchel.stone >= 3, takes: (j) => (j.satchel.stone -= 3) },
   longruler: { asks: 'MEASURE 500 M UP TO IT', how: 'Ride the wheel here without getting off.', done: 'MEASURED TO THE METRE', met: (j) => j.walker.riding && j.ride.metres >= 500 },
 };
 

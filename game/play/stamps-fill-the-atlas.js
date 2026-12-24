@@ -37,7 +37,7 @@ export function nextLandmark(journey, distance) {
   let best = null;
   for (const mark of LANDMARKS) {
     if (journey.stamps.has(mark.id)) continue;
-    const away = distance(mark);
+    const away = distance(mark) + (PROBLEMS[mark.id].ready?.(journey) === false ? 5000 : 0);
     if (away < (best ? best.away : Infinity)) best = { mark, away };
   }
   return best?.mark ?? null;

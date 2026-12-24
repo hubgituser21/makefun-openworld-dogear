@@ -34,7 +34,7 @@ export function layLastPage(page, pocket) {
       ];
       write(words, `<div class="big coral">STAMPS ${stamps}/${ALL_STAMPS}</div><h1>${ending.title}</h1><p>${ending.text}</p>${rows.map(([what, much]) => `<div class="line"><span>${what}</span><b>${much}</b></div>`).join('')}<p style="margin-top:1em" class="teal">DAY ${ending.day} OF ${DAYS} &nbsp;<kbd>N</kbd>A NEW SHEET</p>`);
       const { pen, w, h } = freshCanvas(canvas);
-      const scale = Math.min((w * 0.655) / WIDE, (h * 0.92) / DEEP);
+      const scale = Math.min((w * 0.605) / WIDE, (h * 0.92) / DEEP);
       pen.setTransform(scale, 0, 0, scale, w * 0.018, (h - DEEP * scale) / 2);
       pen.fillStyle = 'rgba(28,42,80,.3)';
       pen.fillRect(18, 22, WIDE, DEEP);

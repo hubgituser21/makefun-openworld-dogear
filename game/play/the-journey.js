@@ -26,7 +26,7 @@ import { gatherHerds, letHerdsDrift } from './herds-follow-the-new-roads.js';
 import { noRoadsYet, openMeasuredRoad } from './measured-routes-become-roads.js';
 import { letNewsPass, tell } from './news-of-the-moment.js';
 import { letResidentsWalk, remark, settleResidents } from './residents-remark-on-your-folds.js';
-import { clipsFor, nextLandmark, pressTheStamp } from './stamps-fill-the-atlas.js';
+import { clipsFor, landmarkHere, nextLandmark, pressTheStamp } from './stamps-fill-the-atlas.js';
 import { foldTheWheelAway, freshLine, mountTheWheel, printTheLine } from './wheel-prints-a-red-line.js';
 
 /** Fewest folds a careful surveyor needs for the whole atlas; found by the expert in tests/. */
@@ -151,6 +151,18 @@ function metresThisFoldSaves(journey, fold) {
   return long && short ? Math.max(0, Math.round((long.metres - short.metres) / 10) * 10) : 0;
 }
 
+/** Before anyone sets out: the land stands up behind the title, and no time passes. */
+export function waitAtTheTitle(journey, dt) {
+  const { folds, walker, dog, camera, country } = journey;
+  journey.time += dt;
+  if (!folds.lift && journey.time < 1) raise(folds, { axis: 1, a: 700, b: 1150 }, walker);
+  moveFold(folds, dt);
+  turnTheMills(journey, dt);
+  runBeside(dog, walker, dt, country, folds);
+  journey.holding = clamp(journey.holding + 2.4 * dt, 0, 1);
+  frameTheDistance(camera, walker, dt, country, folds);
+}
+
 /** Let `dt` seconds pass. */
 export function passTime(journey, dt, { wish = { x: 0, z: 0 }, running = false } = {}) {
   if (journey.ending) return;
@@ -179,6 +191,7 @@ export function passTime(journey, dt, { wish = { x: 0, z: 0 }, running = false }
     lookForSecrets(journey);
     const stamped = pressTheStamp(journey);
     if (stamped && journey.chosen === stamped) journey.chosen = null;
+    journey.atLandmark = landmarkHere(journey);
     journey.target = journey.chosen ?? nextLandmark(journey, (mark) => foldedDistance(folds, walker, mark));
   }
   letNewsPass(journey, dt);

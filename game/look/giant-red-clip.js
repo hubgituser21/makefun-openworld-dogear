@@ -1,10 +1,12 @@
 // The paper clip that holds a fold: one bent red wire as tall as a church, its tongue in front of the
 // crease and its long loop behind, biting the country shut.
-import { chain, shift, turnX, turnY } from './matrix.js';
+import { chain, grow, shift, turnX, turnY } from './matrix.js';
 
 /** How far along the crease from the walker the clip bites, so it never stands in the way. */
-export const CLIP_ASIDE = 46;
-const WIRE = 2.3;
+export const CLIP_ASIDE = 58;
+const WIRE = 2.9;
+/** The whole clip stands this much taller than it is drawn below. */
+const GROWN = 1.45;
 
 /** A bend of the wire from angle `from` to `to` round a point. */
 const bend = (x, y, r, from, to, steps = 9) => Array.from({ length: steps + 1 }, (_, i) => {
@@ -28,7 +30,7 @@ export function cutClip(cut) {
 
 /** The clip on a crease at a world spot; `bite` runs from 0 (held open) to 1 (shut tight). */
 export function poseClip(shapes, x, y, z, axis, bite, towards = 1) {
-  const upright = chain(shift(x, y + (1 - bite) * 40, z), turnY((axis === 0 ? Math.PI / 2 : 0) + (towards < 0 ? 0 : Math.PI)), turnX(0.1));
+  const upright = chain(shift(x, y + (1 - bite) * 40, z), grow(GROWN), turnY((axis === 0 ? Math.PI / 2 : 0) + (towards < 0 ? 0 : Math.PI)), turnX(0.1));
   return [
     { shape: shapes.tongue, pose: chain(upright, turnX(0.34 * (1 - bite))) },
     { shape: shapes.loop, pose: chain(upright, turnX(-0.2 * (1 - bite))) },

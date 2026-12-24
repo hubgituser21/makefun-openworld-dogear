@@ -6,7 +6,7 @@ import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
 import { paperShape } from './cut-paper-shapes.js';
 
 const MOST = 420;
-const BEAT = 7.6;
+const BEAT = 10.5;
 const FLAT = { shut: [], lift: null };
 
 function dash(s) {

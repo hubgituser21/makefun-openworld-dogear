@@ -5,6 +5,7 @@ export function card(parent, id, html = '', kind = 'card') {
   element.id = id;
   element.className = kind;
   element.innerHTML = html;
+  element.hidden = html === '';
   parent.append(element);
   return element;
 }
