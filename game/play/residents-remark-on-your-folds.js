@@ -1,6 +1,6 @@
 // People go about their day along the roads. Fold one away and nobody can reach them; stop their river,
 // cut their road or tear their field, and the nearest one who saw it tells you what they think.
-import { metresToTheWall } from '../fold/standing-land-stops-the-wind.js';
+import { metresToTheWall } from '../fold/standing-land-stops-wind.js';
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
 import { isTuckedAway } from '../fold/what-the-fold-hides.js';
 import { findTheWay } from '../find/route-over-folded-land.js';

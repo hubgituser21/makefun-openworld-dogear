@@ -1,12 +1,9 @@
 // The measuring wheel: three men high, slow to start and slow to stop. It leans into a turn like a coin,
 // flies along roads, sinks in snow and mud, and no gate or river will take it.
-import { depthAt, footingAt, groundAt } from '../land/print-the-country.js';
-import { slopeAt } from '../land/hills-of-stacked-paper.js';
 import { keepOnSheet } from '../land/map-sheet.js';
 import { stepAcross } from '../fold/walk-across-the-crease.js';
-import { tearUnder } from '../fold/third-fold-tears-the-paper.js';
+import { tearUnder } from '../fold/third-fold-tears-paper.js';
 import { restOnGround } from './steps-with-weight.js';
-import { pushOutOfThings } from './walls-and-trunks-are-solid.js';
 
 /** Metres rolled in one turn of the big wheel. */
 export const WHEEL_ROUND = 30.2;
@@ -18,9 +15,9 @@ export const WHEEL_WADES = 0.95;
 const slope = { x: 0, y: 0 };
 
 export function wheelSpeedOver(country, x, y, dx, dy) {
-  slopeAt(country.heights, x, y, slope);
+  country.slopeAt(x, y, slope);
   const uphill = slope.x * dx + slope.y * dy;
-  return WHEEL_SPEED[footingAt(country, x, y)] * (uphill > 0 ? 1 / (1 + 2.6 * uphill) : 1 + Math.min(0.3, -uphill * 0.9));
+  return WHEEL_SPEED[country.footingAt(x, y)] * (uphill > 0 ? 1 / (1 + 2.6 * uphill) : 1 + Math.min(0.3, -uphill * 0.9));
 }
 
 /** One moment of riding. The wish steers and pushes; the wheel answers in its own time. */
@@ -46,9 +43,9 @@ export function ride(walker, wish, dt, journey) {
   walker.vx = Math.sin(walker.yaw) * walker.speed;
   walker.vz = Math.cos(walker.yaw) * walker.speed;
   const before = { x: walker.x, y: walker.y };
-  const free = (p) => depthAt(country, p.x, p.y, water) < TOO_DEEP && !tearUnder(tears, p.x, p.y);
+  const free = (p) => country.depthAt(p.x, p.y, water) < TOO_DEEP && !tearUnder(tears, p.x, p.y);
   const next = keepOnSheet(stepAcross(folds, { ...before }, walker.vx * dt, walker.vz * dt));
-  if (pushOutOfThings(solids, folds, next, 2)) walker.speed *= Math.max(0, 1 - 2.5 * dt);
+  if (solids.pushOut(folds, next, 2)) walker.speed *= Math.max(0, 1 - 2.5 * dt);
   if (free(next) || !free(before)) [walker.x, walker.y] = [next.x, next.y];
   else walker.speed *= Math.max(0, 1 - 9 * dt);
   const stopped = next.x === before.x && next.y === before.y && walker.speed > 3;
@@ -56,8 +53,8 @@ export function ride(walker, wish, dt, journey) {
   const moved = Math.hypot(next.x - before.x, next.y - before.y) > 60 ? walker.speed * dt : Math.hypot(walker.x - before.x, walker.y - before.y);
   walker.travelled += moved;
   walker.rolled = (walker.rolled ?? 0) + moved / WHEEL_ROUND;
-  walker.footing = footingAt(country, walker.x, walker.y);
-  restOnGround(walker, dt, groundAt(country, folds, walker.x, walker.y));
+  walker.footing = country.footingAt(walker.x, walker.y);
+  restOnGround(walker, dt, country.groundAt(folds, walker.x, walker.y));
   return moved;
 }
 

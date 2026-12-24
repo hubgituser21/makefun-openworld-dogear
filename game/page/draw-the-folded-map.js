@@ -1,6 +1,6 @@
 // The map on paper, folded exactly as the land is: shut strips are gone, their edges touch, and the part
 // that is standing up is drawn tilted, by the same slideShut the world itself uses.
-import { FOLDS_TO_TEAR } from '../fold/third-fold-tears-the-paper.js';
+import { FOLDS_TO_TEAR } from '../fold/third-fold-tears-paper.js';
 import { DEEP, WIDE } from '../land/map-sheet.js';
 import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { cssInk } from '../look/paper-palette.js';

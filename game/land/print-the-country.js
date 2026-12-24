@@ -2,15 +2,13 @@
 // answers the questions walkers ask about the ground.
 import { isDry } from '../fold/rivers-stop-in-a-fold.js';
 import { seamRise } from '../fold/seams-meet-at-the-crease.js';
-import { footHeight, printHills, smoothHeight } from './hills-of-stacked-paper.js';
+import { footHeight, printHills, slopeAt, smoothHeight } from './hills-of-stacked-paper.js';
 import { CELL, COLUMNS, ROWS, SEA, clamp } from './map-sheet.js';
 import { layRoads } from './roads-between-towns.js';
 import { cutRoadsIn } from './roads-cut-into-the-hills.js';
 import { REGIONS, regionIndexAt } from './six-regions.js';
 import { plantTheLand, roadFinder } from './where-things-grow.js';
 
-/** Water deeper than this stops a walker. */
-export const WADE = 1.9;
 const DECK = { half: 6.5, long: 25, above: 3.4 };
 
 export function printTheCountry() {
@@ -18,7 +16,13 @@ export function printTheCountry() {
   const { roads, bridges } = layRoads(heights);
   cutRoadsIn(heights, rivers, roads);
   const growing = plantTheLand(heights, roads);
-  return { heights, rivers, roads, bridges, growing, roadAway: roadFinder(roads) };
+  const country = { heights, rivers, roads, bridges, growing, roadAway: roadFinder(roads) };
+  // What feet, paws and wheels ask of it, wherever they are.
+  country.groundAt = (folds, x, y) => groundAt(country, folds, x, y);
+  country.depthAt = (x, y, beds) => depthAt(country, x, y, beds);
+  country.footingAt = (x, y) => footingAt(country, x, y);
+  country.slopeAt = (x, y, out) => slopeAt(heights, x, y, out);
+  return country;
 }
 
 /** The bridge under a map point, if there is one. */

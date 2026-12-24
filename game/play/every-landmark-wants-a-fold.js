@@ -3,9 +3,9 @@
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
 import { heapBeside } from '../fold/loose-things-roll-to-the-crease.js';
 import { isDryBeside } from '../fold/rivers-stop-in-a-fold.js';
-import { isInShade, isOnStandingLand, metresToTheWall, windAt } from '../fold/standing-land-stops-the-wind.js';
+import { isInShade, isOnStandingLand, metresToTheWall, windAt } from '../fold/standing-land-stops-wind.js';
 import { isTuckedAway } from '../fold/what-the-fold-hides.js';
-import { FOLDS_TO_TEAR } from '../fold/third-fold-tears-the-paper.js';
+import { FOLDS_TO_TEAR } from '../fold/third-fold-tears-paper.js';
 import { placeById } from '../land/24-landmarks-9-towns.js';
 
 const between = (journey, one, other) => foldedDistance(journey.folds, placeById(one), placeById(other));

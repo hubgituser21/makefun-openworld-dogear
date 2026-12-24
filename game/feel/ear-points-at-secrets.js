@@ -1,7 +1,7 @@
 // Dogear's folded ear is the only compass for secrets. It swings to the nearest one you have not found,
 // over folds and all, twitches faster the closer it is, and flattens beside a crease about to tear.
 import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
-import { creaseAboutToTear } from '../fold/third-fold-tears-the-paper.js';
+import { creaseAboutToTear } from '../fold/third-fold-tears-paper.js';
 
 const LOOK_EVERY = 0.3;
 

@@ -1,6 +1,5 @@
 // Dogear the dog keeps company: he runs a little ahead when you hurry, sits when you stop, and hangs back
 // from a crease that is about to go.
-import { groundAt } from '../land/print-the-country.js';
 import { keepOnSheet } from '../land/map-sheet.js';
 import { stepAcross, foldedDistance } from '../fold/walk-across-the-crease.js';
 import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
@@ -33,5 +32,5 @@ export function runBeside(dog, walker, dt, country, folds) {
   const facing = dog.speed > 1 ? Math.atan2(dog.vx, dog.vz) : walker.yaw;
   dog.yaw += Math.atan2(Math.sin(facing - dog.yaw), Math.cos(facing - dog.yaw)) * Math.min(1, 8 * dt);
   dog.sitting += ((dog.speed < 0.8 ? 1 : 0) - dog.sitting) * Math.min(1, 5 * dt);
-  restOnGround(dog, dt, groundAt(country, folds, dog.x, dog.y));
+  restOnGround(dog, dt, country.groundAt(folds, dog.x, dog.y));
 }

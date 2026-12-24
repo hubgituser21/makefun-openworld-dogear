@@ -7,7 +7,7 @@ import { whyNotFold } from '../fold/never-fold-where-you-stand.js';
 import { CREASE_EVERY, DEEP, WIDE, clamp } from '../land/map-sheet.js';
 import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { arrivalText, clockText } from '../play/daylight-runs-out.js';
-import { mutter } from '../play/the-journey.js';
+import { mutter } from '../play/three-day-survey.js';
 import { card, freshCanvas, write } from './cards-on-the-page.js';
 import { drawFoldedMap } from './draw-the-folded-map.js';
 import { paperToMap, pinchOf } from './fold-on-paper.js';

@@ -1,13 +1,13 @@
 // One fold, and the whole country answers. Paper wears and tears, mills lose their wind or water, rivers
 // stop, half signs meet, apples roll, neighbours complain and herds find the new road; every moment, in
 // this order, and each by its own rule.
-import { wearTheCreases } from './third-fold-tears-the-paper.js';
-import { turnTheMills } from './mills-stop-without-wind-or-water.js';
+import { lookForSecrets } from '../find/a-fold-finds-secrets.js';
 import { flowRivers } from './rivers-stop-in-a-fold.js';
-import { lookForSecrets } from '../find/trying-a-fold-finds-secrets.js';
-import { rollLooseThings } from './loose-things-roll-to-the-crease.js';
+import { turnTheMills } from './mills-need-wind-or-water.js';
 import { letHerdsDrift } from '../play/herds-follow-the-new-roads.js';
 import { letResidentsWalk, remark } from '../play/residents-remark-on-your-folds.js';
+import { rollLooseThings } from './loose-things-roll-to-the-crease.js';
+import { wearTheCreases } from './third-fold-tears-paper.js';
 import { findTheWay } from '../find/route-over-folded-land.js';
 import { entryOf, keepTheLedger, writeFoldDown } from '../play/every-fold-is-written-down.js';
 import { tell } from '../play/news-of-the-moment.js';

@@ -10,7 +10,7 @@ import { LANDMARKS, TOWNS, placeById } from '../land/24-landmarks-9-towns.js';
 import { depthAt } from '../land/print-the-country.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
 import { PROBLEMS, isAtLandmark } from '../play/every-landmark-wants-a-fold.js';
-import { clipTheFold, mountOrDismount, openFold, passTime, pinchTheMap, useTheFreeHand } from '../play/the-journey.js';
+import { clipTheFold, mountOrDismount, openFold, passTime, pinchTheMap, useTheFreeHand } from '../play/three-day-survey.js';
 
 const STILL = { x: 0, z: 0 };
 const up = (t) => Math.ceil(t / CREASE_EVERY) * CREASE_EVERY;

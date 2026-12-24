@@ -1,10 +1,10 @@
 // How a secret is found: by a fold that makes two half signs meet, by standing the land up and reading it,
 // by digging where the dog stops, or by walking down into a river that a fold has stopped. Each find says
 // what it is worth, and the number is worked out on the spot.
-import { isOnStandingLand } from '../fold/standing-land-stops-the-wind.js';
+import { isOnStandingLand } from '../fold/standing-land-stops-wind.js';
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
 import { isDry } from '../fold/rivers-stop-in-a-fold.js';
-import { creaseKey } from '../fold/third-fold-tears-the-paper.js';
+import { creaseKey } from '../fold/third-fold-tears-paper.js';
 import { tell } from '../play/news-of-the-moment.js';
 import { findTheWay } from './route-over-folded-land.js';
 

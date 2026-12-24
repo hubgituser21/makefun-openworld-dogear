@@ -1,7 +1,6 @@
 // The camera walks behind, but it looks at the far country: it opens wider with speed, climbs to show the
 // horizon from high ground, and steps back and tilts up when the land rises.
 import { blankFoldedPoint, foldTheLand } from '../fold/fold-the-map-fold-the-land.js';
-import { groundAt } from '../land/print-the-country.js';
 import { clamp, mix } from '../land/map-sheet.js';
 
 const spot = blankFoldedPoint();
@@ -54,7 +53,7 @@ export function frameTheDistance(camera, walker, dt, country, folds) {
   camera.eye[2] = pivot[2] - cos * flat;
   // Never let the lens sink into a hill behind the walker.
   const behind = { x: walker.x - sin * flat, y: walker.y - cos * flat };
-  camera.eye[1] = Math.max(camera.eye[1], groundAt(country, folds, behind.x, behind.y) + 2.4);
+  camera.eye[1] = Math.max(camera.eye[1], country.groundAt(folds, behind.x, behind.y) + 2.4);
   // The nearer the crease, the higher the wall above it, and the further the look goes up.
   const close = folds.lift ? 1 - clamp((Math.abs((folds.lift.axis === 0 ? spot.x : spot.z) - folds.lift.near) - 60) / 330, 0, 1) : 0;
   const ahead = 60;

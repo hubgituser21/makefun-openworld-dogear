@@ -1,7 +1,7 @@
 // You can see the wind: scraps of paper ride on it past the walker. In the lee of standing land they
 // sink and lie still, and by a shut crease they stream through the gap.
 import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
-import { windAt } from '../fold/standing-land-stops-the-wind.js';
+import { windAt } from '../fold/standing-land-stops-wind.js';
 import { unfoldPoint } from '../find/unfold-a-point.js';
 import { groundAt } from '../land/print-the-country.js';
 import { seededRandom } from '../land/seeded-noise.js';

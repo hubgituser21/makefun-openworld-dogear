@@ -7,10 +7,10 @@ import { whyNotFold } from '../game/fold/never-fold-where-you-stand.js';
 import { closeFold, letDown, moveFold, openMap, raise, reopen } from '../game/fold/raise-hold-close.js';
 import { foldedDistance } from '../game/fold/walk-across-the-crease.js';
 import { DEEP, WIDE } from '../game/land/map-sheet.js';
-import { depthAt, groundAt, printTheCountry, WADE } from '../game/land/print-the-country.js';
+import { depthAt, groundAt, printTheCountry } from '../game/land/print-the-country.js';
 import { seededRandom } from '../game/land/seeded-noise.js';
 import { sortSolids } from '../game/feel/walls-and-trunks-are-solid.js';
-import { createWalker, walk } from '../game/feel/steps-with-weight.js';
+import { WADE, createWalker, walk } from '../game/feel/steps-with-weight.js';
 
 const country = printTheCountry();
 const solids = sortSolids(country);

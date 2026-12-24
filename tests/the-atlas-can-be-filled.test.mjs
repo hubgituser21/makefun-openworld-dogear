@@ -8,7 +8,7 @@ import { foldedDistance } from '../game/fold/walk-across-the-crease.js';
 import { LANDMARKS, placeById } from '../game/land/24-landmarks-9-towns.js';
 import { printTheCountry } from '../game/land/print-the-country.js';
 import { handInTheAtlas } from '../game/play/endings-from-what-stays-folded.js';
-import { PAR_FOLDS, clipTheFold, passTime, pinchTheMap, setOut } from '../game/play/the-journey.js';
+import { PAR_FOLDS, clipTheFold, passTime, pinchTheMap, setOut } from '../game/play/three-day-survey.js';
 import { runSurvey, surveyEverything } from '../game/shots/a-surveyor-who-knows-the-way.js';
 
 test('all 24 stamps can be won before the light goes', () => {
@@ -60,4 +60,11 @@ test('the decision box tells the truth: metres promised are metres walked', () =
     assert.ok(Math.abs(walked - fold.route.metres) < 12 + fold.route.metres * 0.02, `${id}: said ${kilometres(fold.route.metres)} by fold, walked ${walked.toFixed(0)}`);
     assert.ok(foldedDistance(journey.folds, journey.walker, placeById(id)) < 40, `${id}: and that is the door`);
   }
+});
+
+test('someone who never rides and never folds for a short cut still fills most of the atlas', () => {
+  const journey = setOut(printTheCountry());
+  runSurvey(journey, surveyEverything(journey, { folding: false, riding: false }));
+  assert.ok(journey.stamps.size >= 20, `${journey.stamps.size} stamps`);
+  assert.ok(!journey.ending, 'and is not out of light yet');
 });

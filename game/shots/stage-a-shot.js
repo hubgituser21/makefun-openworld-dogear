@@ -5,7 +5,7 @@ import { handInTheAtlas } from '../play/endings-from-what-stays-folded.js';
 import { groundAt } from '../land/print-the-country.js';
 import { placeById } from '../land/24-landmarks-9-towns.js';
 import { MOMENTS, stageMoment } from './four-moments-of-one-survey.js';
-import { mountOrDismount, passTime } from '../play/the-journey.js';
+import { mountOrDismount, passTime } from '../play/three-day-survey.js';
 import { planAtOnce } from '../find/keep-the-route-fresh.js';
 
 const STEP = 1 / 60;

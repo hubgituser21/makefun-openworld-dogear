@@ -1,6 +1,6 @@
 // The survey has three days and no lamp. The sun crosses the sheet from east to west, shadows turn with
 // it, and when the light goes the day's work is over, wherever you are standing.
-import { windOfTheHour } from '../fold/standing-land-stops-the-wind.js';
+import { windOfTheHour } from '../fold/standing-land-stops-wind.js';
 
 /** One day of light, from six in the morning to eight in the evening, takes this many seconds. */
 export const DAY_SECONDS = 780;

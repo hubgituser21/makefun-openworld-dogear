@@ -2,7 +2,7 @@
 // and falls silent when a fold stops it, and a slow tune changes its scale with the country underfoot.
 import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
 import { isDry } from '../fold/rivers-stop-in-a-fold.js';
-import { windAt } from '../fold/standing-land-stops-the-wind.js';
+import { windAt } from '../fold/standing-land-stops-wind.js';
 import { REGIONS, regionIndexAt } from '../land/six-regions.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
 

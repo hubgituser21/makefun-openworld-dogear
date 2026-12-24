@@ -3,7 +3,7 @@
 import { WIDEST, NARROWEST } from '../fold/never-fold-where-you-stand.js';
 import { CREASE_EVERY, clamp } from '../land/map-sheet.js';
 import { handInTheAtlas } from './endings-from-what-stays-folded.js';
-import { chooseStrip, clipTheFold, mountOrDismount, openFold, pinchTheMap, useTheFreeHand } from './the-journey.js';
+import { chooseStrip, clipTheFold, mountOrDismount, openFold, pinchTheMap, useTheFreeHand } from './three-day-survey.js';
 
 /** F folds what is planned on the map; with no plan, the best route's strip; failing that, straight ahead. */
 export function stripToFold(journey) {

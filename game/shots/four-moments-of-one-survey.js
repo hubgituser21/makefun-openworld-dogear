@@ -4,7 +4,7 @@ import { planAtOnce } from '../find/keep-the-route-fresh.js';
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
 import { placeById } from '../land/24-landmarks-9-towns.js';
 import { handInTheAtlas } from '../play/endings-from-what-stays-folded.js';
-import { clipTheFold, mountOrDismount, passTime, pinchTheMap } from '../play/the-journey.js';
+import { clipTheFold, mountOrDismount, passTime, pinchTheMap } from '../play/three-day-survey.js';
 import { goTo, openEverything, runSurvey, settle, shutStrip, surveyEverything } from './a-surveyor-who-knows-the-way.js';
 
 const STEP = 1 / 60;
@@ -74,10 +74,10 @@ export function stageMoment(name, journey, layout, query) {
   set.word = (key, fallback) => query.get(key) ?? fallback;
   MOMENTS[name](journey, layout, set);
   if (journey.ending) return;
-  const lens = { cover: [13.2, 1.42, 0.23, 5.6], ride: [18, 1.1, 0.1, 8] }[name];
+  const lens = { cover: [13.2, 1.42, 0.23, 5.6], ride: [18, 1.12, 0.15, 7.6] }[name];
   if (lens) {
     journey.camera.photo = { back: set('back', lens[0]), lens: set('lens', lens[1]), tilt: set('tilt', lens[2]), side: set('side', lens[3]) };
-    if (name === 'ride') journey.camera.yaw = set('look', 1.36);
+    if (name === 'ride') journey.camera.yaw = set('look', 1.3);
     passTime(journey, STEP);
   }
   planAtOnce(journey);

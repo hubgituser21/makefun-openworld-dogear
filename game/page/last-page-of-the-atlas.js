@@ -6,7 +6,7 @@ import { TOWNS } from '../land/24-landmarks-9-towns.js';
 import { cssInk } from '../look/paper-palette.js';
 import { DAYS } from '../play/daylight-runs-out.js';
 import { ALL_STAMPS } from '../play/stamps-fill-the-atlas.js';
-import { PAR_FOLDS } from '../play/the-journey.js';
+import { PAR_FOLDS } from '../play/three-day-survey.js';
 import { card, freshCanvas, write } from './cards-on-the-page.js';
 import { drawFoldedMap } from './draw-the-folded-map.js';
 import { foldOnPaper } from './fold-on-paper.js';

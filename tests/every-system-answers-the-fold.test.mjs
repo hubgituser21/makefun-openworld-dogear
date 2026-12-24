@@ -4,15 +4,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { heapBeside } from '../game/fold/loose-things-roll-to-the-crease.js';
 import { isDryBeside } from '../game/fold/rivers-stop-in-a-fold.js';
-import { isInShade, windAt } from '../game/fold/standing-land-stops-the-wind.js';
+import { isInShade, windAt } from '../game/fold/standing-land-stops-wind.js';
 import { foldedDistance } from '../game/fold/walk-across-the-crease.js';
-import { tearUnder } from '../game/fold/third-fold-tears-the-paper.js';
+import { tearUnder } from '../game/fold/third-fold-tears-paper.js';
 import { findTheWay } from '../game/find/route-over-folded-land.js';
 import { placeById } from '../game/land/24-landmarks-9-towns.js';
 import { depthAt, printTheCountry } from '../game/land/print-the-country.js';
 import { RIVERS } from '../game/land/rivers-run-to-the-sea.js';
 import { isTuckedAway } from '../game/fold/what-the-fold-hides.js';
-import { clipTheFold, openFold, passTime, pinchTheMap, setOut } from '../game/play/the-journey.js';
+import { clipTheFold, openFold, passTime, pinchTheMap, setOut } from '../game/play/three-day-survey.js';
 
 const country = printTheCountry();
 const wait = (journey, seconds) => { for (let i = 0; i < seconds * 60; i += 1) passTime(journey, 1 / 60); };

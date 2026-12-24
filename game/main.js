@@ -1,5 +1,5 @@
 // DOGEAR. Fold the map: the land folds too.
-import { passTime, setOut, waitAtTheTitle } from './play/the-journey.js';
+import { passTime, setOut, waitAtTheTitle } from './play/three-day-survey.js';
 import { letDown } from './fold/raise-hold-close.js';
 import { listen } from './feel/keys-and-mouse.js';
 import { lookingFrom, turnCamera } from './feel/camera-frames-the-distance.js';

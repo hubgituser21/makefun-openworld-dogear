@@ -1,6 +1,6 @@
 // A torn crease, drawn: the sheet drops away along the line, its fibres show white at the lip, and strips
 // of tape laid over it hold the land up again.
-import { MOST_TEARS, TEAR_HALF } from '../fold/third-fold-tears-the-paper.js';
+import { MOST_TEARS, TEAR_HALF } from '../fold/third-fold-tears-paper.js';
 
 const MOST_TAPES = 6;
 

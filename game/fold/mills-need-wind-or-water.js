@@ -2,7 +2,7 @@
 // winch needs both ends of its cable: take the reason away with a fold and the wheel runs down and stops.
 import { placeById } from '../land/24-landmarks-9-towns.js';
 import { isDryBeside } from './rivers-stop-in-a-fold.js';
-import { windAt } from './standing-land-stops-the-wind.js';
+import { windAt } from './standing-land-stops-wind.js';
 import { isTuckedAway } from './what-the-fold-hides.js';
 
 /** For each wheel: how fast it wants to turn right now, in radians a second. */

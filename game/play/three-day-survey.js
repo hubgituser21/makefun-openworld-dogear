@@ -1,23 +1,23 @@
 // One survey, from the first morning to the last page. Every moment runs in the same order: light, the
 // fold in hand, everything that answers it, then feet, wheel, dog and stamps.
+import { createWalker, walk } from '../feel/steps-with-weight.js';
+import { ride } from '../feel/wheel-leans-into-turns.js';
+import { createCamera, frameTheDistance, lookingFrom, slideCamera } from '../feel/camera-frames-the-distance.js';
+import { placeById } from '../land/24-landmarks-9-towns.js';
 import { everythingAnswersTheFold } from '../fold/everything-answers-the-fold.js';
 import { fillRivers } from '../fold/rivers-stop-in-a-fold.js';
 import { pickUpLooseThings, scatterLooseThings } from '../fold/loose-things-roll-to-the-crease.js';
-import { setTheMills, turnTheMills } from '../fold/mills-stop-without-wind-or-water.js';
-import { tapeAcross, tearNear } from '../fold/third-fold-tears-the-paper.js';
+import { setTheMills, turnTheMills } from '../fold/mills-need-wind-or-water.js';
+import { tapeAcross, tearNear } from '../fold/third-fold-tears-paper.js';
 import { closeFold, letDown, moveFold, openMap, raise, reopen } from '../fold/raise-hold-close.js';
 import { stripAhead, whyNotFold } from '../fold/never-fold-where-you-stand.js';
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
-import { createWalker, walk } from '../feel/steps-with-weight.js';
-import { ride } from '../feel/wheel-leans-into-turns.js';
 import { createDog, runBeside } from '../feel/dog-runs-beside.js';
 import { pointTheEar } from '../feel/ear-points-at-secrets.js';
 import { sortSolids } from '../feel/walls-and-trunks-are-solid.js';
-import { createCamera, frameTheDistance, lookingFrom, slideCamera } from '../feel/camera-frames-the-distance.js';
 import { hideSecrets, PICTURES } from '../find/sixty-four-secrets.js';
 import { chartTheWays } from '../find/route-over-folded-land.js';
 import { clamp } from '../land/map-sheet.js';
-import { placeById } from '../land/24-landmarks-9-towns.js';
 import { groundAt } from '../land/print-the-country.js';
 import { MORNING, letDaylightRun, sunAt } from './daylight-runs-out.js';
 import { handInTheAtlas } from './endings-from-what-stays-folded.js';
