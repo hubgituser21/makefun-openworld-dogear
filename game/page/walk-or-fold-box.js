@@ -15,9 +15,8 @@ export function weighInWords(journey) {
   const { lift } = folds;
   if (lift?.doing === 'hold') {
     const [best] = plan.folds;
-    const down = way('', '<kbd>F</kbd>LET IT DOWN', 'and nothing has changed');
-    const loss = best ? `${kilometres(best.route.metres)}, but ${best.says}` : 'the strip is gone until you open it';
-    return down + way('fold', '<kbd>E</kbd>CLIP IT SHUT', loss);
+    const down = plan.walk ? way('', `<kbd>F</kbd>WALK <span class="coral">${kilometres(plan.walk.metres)}</span>`, `let it down, arrive ${arrivalText(journey, plan.walk.seconds)}`) : way('', '<kbd>F</kbd>LET IT DOWN', 'and nothing has changed');
+    return down + (best ? way('fold', `<kbd>E</kbd>CLIP IT <span class="coral">${kilometres(best.route.metres)}</span>`, `but ${best.says}`) : way('fold', '<kbd>E</kbd>CLIP IT SHUT', 'gone until you open it'));
   }
   if (lift) return '';
   const here = landmarkHere(journey);

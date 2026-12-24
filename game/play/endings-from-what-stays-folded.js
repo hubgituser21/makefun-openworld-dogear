@@ -1,7 +1,7 @@
 // The survey ends when the light does, or when you hand the atlas in. Which atlas it is depends on what
 // you leave folded, stopped, torn or missing, and on the roads you printed on the way.
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
-import { TOWNS } from '../land/places-with-names.js';
+import { TOWNS } from '../land/24-landmarks-9-towns.js';
 import { isTuckedAway } from '../fold/what-the-fold-hides.js';
 import { whatItCost } from './every-fold-is-written-down.js';
 import { ALL_STAMPS } from './stamps-fill-the-atlas.js';

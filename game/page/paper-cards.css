@@ -15,41 +15,51 @@ kbd { font: inherit; display: inline-block; background: var(--navy); color: var(
 #little-map canvas { display: block; width: 19.5em; height: 13em; }
 #little-map .clock { display: flex; justify-content: space-between; padding: .4em .25em 0; font-size: 1.25em; font-weight: 600; }
 
-#stamps { right: 1.6em; top: 1.6em; text-align: right; max-width: 25em; }
+#stamps { right: 1.6em; top: 1.6em; text-align: right; max-width: 24em; }
 #stamps .big { font-size: 2.5em; }
 #stamps .mid { margin-top: .16em; }
 
-#news { left: 50%; top: 12.4em; transform: translateX(-50%); text-align: center; background: var(--navy); color: var(--cream); padding: .8em 1.6em .75em; white-space: nowrap; }
-#news .big { font-size: 2.5em; }
-#news .mid { opacity: .92; margin-top: .22em; }
-#news.word { background: var(--cream); color: var(--navy); top: auto; bottom: 10.6em; }
+#news { left: 38.5em; top: 1.6em; transform: translateX(-50%); width: 29em; text-align: center; background: var(--navy); color: var(--cream); padding: .8em 1em .75em; }
+#news .head { font-size: 1.85em; font-weight: 700; color: #ffc04a; }
+#news .big { font-size: 3.3em; line-height: 1; }
+#news .mid { font-size: 1.12em; margin-top: .35em; }
+#news.word { background: var(--cream); color: var(--navy); }
 #news.word .big { font-size: 1.5em; }
 #news.word .mid { font-size: 1.05em; color: var(--coral); }
 #news.tear { background: var(--coral); }
 
-#choice { left: 50%; bottom: 1.6em; transform: translateX(-50%); display: flex; padding: 0; white-space: nowrap; }
+#choice { right: 1.6em; bottom: 1.6em; display: flex; padding: 0; white-space: nowrap; }
 #choice .way { padding: .7em 1.3em .62em; }
 #choice .way + .way { border-left: .28em solid var(--coral); }
 #choice .big { font-size: 2.1em; }
 #choice .fold { background: #ffe9b8; }
 
-#mutter { left: 50%; bottom: 8.4em; transform: translateX(-50%); font-size: 1.4em; font-weight: 700; padding: .4em .9em; white-space: nowrap; }
+#mutter { left: 50%; bottom: 7.4em; transform: translateX(-50%); font-size: 1.4em; font-weight: 700; padding: .4em .9em; white-space: nowrap; }
 #hint { left: 50%; bottom: 0; transform: translateX(-50%); }
 
 #slogan { left: 50%; top: 1.6em; transform: translateX(-50%); font-size: 1.62em; font-weight: 700; white-space: nowrap; padding: .5em .9em .42em; }
 #contents { left: 0; right: 0; bottom: 0; box-shadow: none; text-align: center; background: var(--navy); color: var(--cream); font-size: 1.32em; font-weight: 600; letter-spacing: .05em; padding: .5em 0 .42em; white-space: nowrap; }
 body.cover #choice { bottom: 4.1em; }
+body.cover #news, body.cover #mutter { display: none; }
 
 #big-map, #last-page, #title-page { inset: 0; box-shadow: none; padding: 0; pointer-events: auto; }
 #big-map { background: #8fd0c4; }
 #big-map canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-#routes { right: 1.6em; top: 1.6em; width: 25em; pointer-events: auto; }
-#routes .way { margin-top: .75em; padding: .5em .7em .45em; background: #fff; cursor: pointer; border-left: .5em solid #cfd6dd; }
-#routes .way.chosen { border-color: var(--coral); background: #ffe9b8; }
-#routes .way .big { font-size: 1.95em; }
+#question { position: absolute; left: .72em; top: .5em; font-size: 2.5em; font-weight: 700; white-space: nowrap; }
+#question .to { color: #fff; }
+#routes { right: 1.6em; top: 1.6em; width: 25em; pointer-events: auto; background: none; box-shadow: none; padding: 0; }
+#routes .way { margin-bottom: .8em; padding: .6em .8em .5em; background: var(--cream); cursor: pointer; border-left: .6em solid #b9c6cc; box-shadow: 0.3em 0.36em 0 rgba(28, 42, 80, .34); }
+#routes .way.chosen { border-color: var(--coral); background: #ffd98a; padding: .9em .8em .8em; }
+#routes .way .big { font-size: 2.15em; }
+#routes .way .mid { font-size: 1.45em; }
+#routes .way.chosen .big { font-size: 2.15em; }
+#routes .way.chosen .big .coral { display: block; font-size: 2.1em; line-height: 1; margin-top: .08em; }
+#lately { left: 1.75em; bottom: 5.6em; background: none; box-shadow: none; padding: 0; }
+#lately .big { font-size: 2.3em; }
 #lost { right: 1.6em; bottom: 1.6em; width: 25em; background: var(--navy); color: var(--cream); }
-#lost .big { font-size: 1.7em; color: #ffc04a; }
-#big-map .keys { left: 1.6em; bottom: 1.6em; font-size: 1.15em; font-weight: 600; }
+#lost .big { font-size: 2.25em; color: #ffc04a; }
+#lost .mid { font-size: 1.62em; }
+#big-map .keys { left: 1.6em; bottom: 1.6em; font-size: 1.1em; font-weight: 600; }
 
 #title-page { background: none; }
 #title-page .words { position: absolute; left: 50%; bottom: 1.8em; transform: translateX(-50%); display: flex; gap: 2.6em; white-space: nowrap; padding: 1em 1.8em .9em; pointer-events: auto; }
@@ -61,8 +71,10 @@ body.cover #choice { bottom: 4.1em; }
 
 #last-page { background: #e6d3a6; }
 #last-page canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-#last-page .words { position: absolute; right: 2em; top: 2em; bottom: 2em; width: 27em; background: var(--cream); box-shadow: 0.3em 0.36em 0 rgba(28, 42, 80, .34); padding: 1.3em 1.5em; box-sizing: border-box; overflow: hidden; }
-#last-page h1 { margin: 0 0 .3em; font-size: 2.35em; line-height: 1.02; }
-#last-page p { margin: 0 0 .9em; font-size: 1.22em; line-height: 1.22; }
-#last-page .line { display: flex; justify-content: space-between; gap: 1em; padding: .42em 0 .36em; border-top: .12em solid rgba(28, 42, 80, .2); font-size: 1.2em; font-weight: 600; }
+#last-page .words { position: absolute; right: 2em; top: 2em; bottom: 2em; width: 26em; background: var(--cream); box-shadow: 0.3em 0.36em 0 rgba(28, 42, 80, .34); padding: 1.3em 1.5em; box-sizing: border-box; overflow: hidden; }
+#last-page h1 { position: absolute; left: .55em; top: .5em; margin: 0; font-size: 3.05em; line-height: 1; white-space: nowrap; }
+#last-page .stamped { font-size: 5.2em; font-weight: 700; line-height: .95; color: var(--coral); margin-bottom: .12em; }
+#last-page .stamped span { font-size: .4em; }
+#last-page p { margin: 0 0 .8em; font-size: 1.5em; line-height: 1.2; font-weight: 600; }
+#last-page .line { display: flex; justify-content: space-between; gap: 1em; padding: .4em 0 .32em; border-top: .1em solid rgba(28, 42, 80, .2); font-size: 1.62em; font-weight: 600; }
 #last-page .line b { color: var(--coral); white-space: nowrap; }

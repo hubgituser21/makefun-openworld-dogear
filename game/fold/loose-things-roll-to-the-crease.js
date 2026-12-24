@@ -2,7 +2,7 @@
 // heap at the crease, right at your feet. What you do not pick up rolls home when the land lies flat again.
 import { depthAt } from '../land/print-the-country.js';
 import { layerHeight } from '../land/hills-of-stacked-paper.js';
-import { LANDMARKS } from '../land/places-with-names.js';
+import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { regionIndexAt, REGIONS } from '../land/six-regions.js';
 import { seededRandom } from '../land/seeded-noise.js';
 import { STAND_REACH, slideShut } from './fold-the-map-fold-the-land.js';

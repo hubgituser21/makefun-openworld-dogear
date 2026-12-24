@@ -10,7 +10,7 @@ const BEAT = 10.5;
 const FLAT = { shut: [], lift: null };
 
 function dash(s) {
-  s.paper('#fff6e2').at(0, -0.3, 0, () => s.box(2.5, 0.72, 5.9));
+  s.paper('#fff6e2').at(0, -0.3, 0, () => s.box(2.7, 0.72, 6.1));
   s.paper('coral').at(0, 0.4, 0, () => s.box(1.6, 0.2, 5));
 }
 
@@ -35,7 +35,7 @@ export function createRouteDashes(standing, country) {
             const t = (next - gone) / long;
             const at = unfoldPoint(folds, p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t);
             // Far dashes are printed larger, so the line can still be read across the valley.
-            const size = 0.62 + Math.max(0, next - 40) / 210;
+            const size = Math.min(7, 0.62 + Math.max(0, next - 40) / 85);
             const [dx, dz] = [(q[0] - p[0]) / long, (q[1] - p[1]) / long];
             const high = Math.max(...[-2, 0, 2].map((n) => groundAt(country, FLAT, at.x + dx * n * size, at.y + dz * n * size)));
             if (next < route.metres - 8) copies.push({ x: at.x, y: at.y, z: high, yaw: Math.atan2(dx, dz), size });

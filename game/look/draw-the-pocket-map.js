@@ -2,7 +2,7 @@
 // canvas. It is the sheet in their hands, the little map in the corner and the big map on the table.
 import { DEEP, LAYER, WIDE } from '../land/map-sheet.js';
 import { smoothHeight } from '../land/hills-of-stacked-paper.js';
-import { LANDMARKS, TOWNS } from '../land/places-with-names.js';
+import { LANDMARKS, TOWNS } from '../land/24-landmarks-9-towns.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
 import { cssInk, inkRgb } from './paper-palette.js';
 import { PLATE, PLATE_DEEP, PLATE_WIDE } from './print-paper-and-lines.js';

@@ -1,7 +1,7 @@
 // What the map does not say. 24 signs printed in two halves far apart, 16 pictures too big to see until
 // the land stands up, 14 things buried where only a dog would look, and 10 lying on the beds of rivers.
 import { SEA } from '../land/map-sheet.js';
-import { LANDMARKS, PLACES } from '../land/places-with-names.js';
+import { LANDMARKS, PLACES } from '../land/24-landmarks-9-towns.js';
 import { depthAt } from '../land/print-the-country.js';
 import { RIVERS, nearestRiver } from '../land/rivers-run-to-the-sea.js';
 import { seededRandom } from '../land/seeded-noise.js';

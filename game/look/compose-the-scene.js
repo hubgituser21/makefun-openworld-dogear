@@ -5,6 +5,7 @@ import { seamRise } from '../fold/seams-meet-at-the-crease.js';
 import { FOOTING } from '../feel/steps-with-weight.js';
 import { DEEP, WIDE, clamp } from '../land/map-sheet.js';
 import { footHeight } from '../land/hills-of-stacked-paper.js';
+import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { cutDog, poseDog } from './dog-with-a-folded-ear.js';
 import { createFigurePainter } from './draw-moving-figures.js';
 import { createStandingPainter } from './draw-standing-things.js';
@@ -41,20 +42,27 @@ export function raiseEverything(gl, country, journey) {
   };
 }
 
+/** The clip bites beside whoever folded, on the first side where no landmark stands in front of it. */
+function clipSpot(fold) {
+  const right = fold.axis === 0 ? fold.side : -fold.side;
+  const edge = fold.side > 0 ? fold.a : fold.b;
+  const free = (on) => LANDMARKS.every((mark) => Math.abs((fold.axis === 0 ? mark.x : mark.y) - edge) > 260 || Math.abs((fold.axis === 0 ? mark.y : mark.x) - on) > mark.flat + 24);
+  const spots = [1, -1, 1.7, -1.7].map((by) => clamp(fold.clipOn + right * CLIP_ASIDE * by, 60, (fold.axis === 0 ? DEEP : WIDE) - 60));
+  return spots.find(free) ?? spots[0];
+}
+
 function poseClips(shapes, folds, heights) {
   const parts = [];
   for (const fold of [...folds.shut, folds.lift].filter(Boolean)) {
     const near = fold.near ?? slideShut(folds, fold.axis, fold.side > 0 ? fold.a : fold.b);
-    // It bites a little to the right of whoever folded, where the crease can still be seen past it.
-    const right = fold.axis === 0 ? fold.side : -fold.side;
-    const on = clamp(fold.clipOn + right * CLIP_ASIDE, 60, (fold.axis === 0 ? DEEP : WIDE) - 60);
+    const on = clipSpot(fold);
     const along = slideShut(folds, 1 - fold.axis, on) || on;
     const [x, z] = fold.axis === 0 ? [near, along] : [along, near];
     const edge = fold.side > 0 ? fold.a : fold.b;
     const [mx, my] = fold.axis === 0 ? [edge, on] : [on, edge];
     const ground = footHeight(heights, mx, my) + seamRise(folds, heights, mx, my);
     const bite = fold.angle === undefined ? 1 : Math.min(1, fold.angle * 1.2 + fold.tuck);
-    parts.push(...poseClip(shapes, x, ground - 9, z, fold.axis, bite, fold.side));
+    parts.push(...poseClip(shapes, x, ground - 9, z, fold, bite, fold.tuck ?? 1));
   }
   return parts;
 }

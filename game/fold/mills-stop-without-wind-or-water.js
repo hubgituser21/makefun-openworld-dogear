@@ -1,6 +1,6 @@
 // What turns, turns for a reason. The Quillmill needs wind, the Bucket Mill needs the Long Stitch, and the
 // winch needs both ends of its cable: take the reason away with a fold and the wheel runs down and stops.
-import { placeById } from '../land/places-with-names.js';
+import { placeById } from '../land/24-landmarks-9-towns.js';
 import { isDryBeside } from './rivers-stop-in-a-fold.js';
 import { windAt } from './standing-land-stops-the-wind.js';
 import { isTuckedAway } from './what-the-fold-hides.js';

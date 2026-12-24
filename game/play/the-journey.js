@@ -1,9 +1,10 @@
-// One survey, from the first morning to the last page. Every moment runs in the same order: light, folds,
-// what the folds do to water, wind and loose things, then feet, dog, neighbours, and what was found.
-import { flowRivers, fillRivers } from '../fold/rivers-stop-in-a-fold.js';
-import { pickUpLooseThings, rollLooseThings, scatterLooseThings } from '../fold/loose-things-roll-to-the-crease.js';
+// One survey, from the first morning to the last page. Every moment runs in the same order: light, the
+// fold in hand, everything that answers it, then feet, wheel, dog and stamps.
+import { everythingAnswersTheFold } from '../fold/everything-answers-the-fold.js';
+import { fillRivers } from '../fold/rivers-stop-in-a-fold.js';
+import { pickUpLooseThings, scatterLooseThings } from '../fold/loose-things-roll-to-the-crease.js';
 import { setTheMills, turnTheMills } from '../fold/mills-stop-without-wind-or-water.js';
-import { tapeAcross, tearNear, wearTheCreases } from '../fold/third-fold-tears-the-paper.js';
+import { tapeAcross, tearNear } from '../fold/third-fold-tears-the-paper.js';
 import { closeFold, letDown, moveFold, openMap, raise, reopen } from '../fold/raise-hold-close.js';
 import { stripAhead, whyNotFold } from '../fold/never-fold-where-you-stand.js';
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
@@ -14,24 +15,22 @@ import { pointTheEar } from '../feel/ear-points-at-secrets.js';
 import { sortSolids } from '../feel/walls-and-trunks-are-solid.js';
 import { createCamera, frameTheDistance, lookingFrom, slideCamera } from '../feel/camera-frames-the-distance.js';
 import { hideSecrets, PICTURES } from '../find/sixty-four-secrets.js';
-import { lookForSecrets } from '../find/trying-a-fold-finds-secrets.js';
-import { chartTheWays, findTheWay } from '../find/route-over-folded-land.js';
+import { chartTheWays } from '../find/route-over-folded-land.js';
 import { clamp } from '../land/map-sheet.js';
-import { placeById } from '../land/places-with-names.js';
+import { placeById } from '../land/24-landmarks-9-towns.js';
 import { groundAt } from '../land/print-the-country.js';
 import { MORNING, letDaylightRun, sunAt } from './daylight-runs-out.js';
 import { handInTheAtlas } from './endings-from-what-stays-folded.js';
-import { entryOf, keepTheLedger, writeFoldDown } from './every-fold-is-written-down.js';
-import { gatherHerds, letHerdsDrift } from './herds-follow-the-new-roads.js';
+import { gatherHerds } from './herds-follow-the-new-roads.js';
 import { noRoadsYet, openMeasuredRoad } from './measured-routes-become-roads.js';
 import { letNewsPass, tell } from './news-of-the-moment.js';
-import { letResidentsWalk, remark, settleResidents } from './residents-remark-on-your-folds.js';
+import { settleResidents } from './residents-remark-on-your-folds.js';
 import { clipsFor, landmarkHere, nextLandmark, pressTheStamp } from './stamps-fill-the-atlas.js';
 import { foldTheWheelAway, freshLine, mountTheWheel, printTheLine } from './wheel-prints-a-red-line.js';
 
 /** Fewest folds a careful surveyor needs for the whole atlas; found by the expert in tests/. */
 export const PAR_FOLDS = 19;
-const FIRST_REACH = 500;
+const FIRST_REACH = 600;
 
 export function setOut(country, from = 'station') {
   const start = placeById(from);
@@ -49,7 +48,7 @@ export function setOut(country, from = 'station') {
     secrets: hideSecrets(country), found: new Map(), hinted: new Set(), pictures: Object.fromEntries(PICTURES.map((p) => [p.id, p])),
     residents: settleResidents(country, chart), said: new Set(), herds: gatherHerds(),
     mills: setTheMills(), plan: null,
-    measured: noRoadsYet(), ride: freshLine(), ledger: [], diary: [], news: [], word: '', wordLeft: 0, looked: 0, ending: null,
+    measured: noRoadsYet(), ride: freshLine(), ledger: [], diary: [], news: [], word: '', wordLeft: 0, looked: 0, stampIn: 0, ending: null,
   };
   journey.target = nextLandmark(journey, (mark) => foldedDistance(journey.folds, walker, mark));
   walker.height = groundAt(country, journey.folds, walker.x, walker.y);
@@ -119,38 +118,6 @@ export function useTheFreeHand(journey) {
   return taken.length > 0 ? 'satchel' : null;
 }
 
-function answerTheFold(journey, happened, before) {
-  const { folds, walker } = journey;
-  if (happened === 'standing') remark(journey, 'wall');
-  if (happened === 'shut') {
-    const fold = folds.shut[folds.shut.length - 1];
-    const entry = writeFoldDown(journey, fold);
-    entry.saved = metresThisFoldSaves(journey, fold);
-    const opened = wearTheCreases(journey, fold);
-    if (opened.length > 0) {
-      tell(journey, 'tear', 'THE THIRD FOLD TEARS THE PAPER', `A GORGE ${Math.round(opened[0].to - opened[0].from)} M LONG, FOR GOOD. TAPE LEFT: ${journey.tape}`);
-      remark(journey, 'tear');
-    } else tell(journey, 'fold', `${entry.saved > 0 ? `${entry.saved} M SAVED` : `${fold.b - fold.a} M TUCKED AWAY`}`, entry.says.toUpperCase());
-    if (entry.hid.people.length > 0) remark(journey, 'hidden', entry.hid.people);
-    else if (entry.hid.rivers.length > 0) remark(journey, 'dry');
-  }
-  if (happened === 'open' && before) {
-    const entry = entryOf(journey, before);
-    if (entry) entry.open = true;
-    if (entry?.hid.people.length > 0) remark(journey, 'back', entry.hid.people);
-  }
-}
-
-/** What a fold just saved on the way to the landmark in mind, worked out on the chart. */
-function metresThisFoldSaves(journey, fold) {
-  const { chart, country, folds, water, tears, walker, target } = journey;
-  if (!target) return 0;
-  const without = { shut: folds.shut.filter((f) => f !== fold), lift: null };
-  const long = findTheWay(chart, country, { folds: without, water, tears }, walker, target, { tight: false });
-  const short = findTheWay(chart, country, { folds, water, tears }, walker, target, { tight: false });
-  return long && short ? Math.max(0, Math.round((long.metres - short.metres) / 10) * 10) : 0;
-}
-
 /** Before anyone sets out: the land stands up behind the title, and no time passes. */
 export function waitAtTheTitle(journey, dt) {
   const { folds, walker, dog, camera, country } = journey;
@@ -172,23 +139,16 @@ export function passTime(journey, dt, { wish = { x: 0, z: 0 }, running = false }
   if (turned === 'night') tell(journey, 'day', `DAY ${journey.day}`, `${journey.stamps.size} STAMPS IN THE ATLAS`);
   const inHand = folds.lift;
   const happened = moveFold(folds, dt);
-  if (happened) answerTheFold(journey, happened, inHand);
-  flowRivers(journey.water, folds, dt);
-  journey.looseMoved = rollLooseThings(journey.loose, folds, country.heights, dt);
-  turnTheMills(journey, dt);
+  everythingAnswersTheFold(journey, dt, happened, inHand);
   if (walker.riding) {
     printTheLine(journey, ride(walker, wish, dt, journey));
     openMeasuredRoad(journey);
   } else walk(walker, wish, running, dt, journey);
   runBeside(dog, walker, dt, country, folds);
   pointTheEar(dog, journey, dt);
-  letResidentsWalk(journey.residents, journey, dt);
-  letHerdsDrift(journey.herds, journey, dt);
-  keepTheLedger(journey, dt);
-  journey.looked -= dt;
-  if (journey.looked <= 0) {
-    journey.looked = 0.15;
-    lookForSecrets(journey);
+  journey.stampIn -= dt;
+  if (journey.stampIn <= 0) {
+    journey.stampIn = 0.15;
     const stamped = pressTheStamp(journey);
     if (stamped && journey.chosen === stamped) journey.chosen = null;
     journey.atLandmark = landmarkHere(journey);

@@ -5,7 +5,7 @@ import { DEEP, WIDE, clamp, ease } from '../land/map-sheet.js';
 import { REGIONS, regionShares } from '../land/six-regions.js';
 import { noiseAt } from '../land/seeded-noise.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
-import { TOWNS } from '../land/places-with-names.js';
+import { TOWNS } from '../land/24-landmarks-9-towns.js';
 import { inkRgb } from './paper-palette.js';
 
 /** Two metres to a dot. */

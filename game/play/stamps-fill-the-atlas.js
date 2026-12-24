@@ -1,6 +1,6 @@
 // The atlas has 24 empty circles. A stamp goes in when you stand at a landmark whose problem is answered;
 // every few stamps the Survey sends another clip, so more of the country can be held at once.
-import { LANDMARKS } from '../land/places-with-names.js';
+import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { PROBLEMS, isAtLandmark } from './every-landmark-wants-a-fold.js';
 import { tell } from './news-of-the-moment.js';
 

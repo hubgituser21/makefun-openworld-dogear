@@ -17,6 +17,6 @@ export function createSecretFlags(standing, country) {
     const now = `${found.size}|${hinted.size}`;
     if (now === shown) return;
     shown = now;
-    flags.refresh(secrets.filter((s) => s.kind !== 'picture' && (found.has(s.id) || hinted.has(s.id))).flatMap((s) => s.spots.map((spot) => ({ x: spot.x, y: spot.y, z: layerHeight(country.heights, spot.x, spot.y), yaw: 0, size: 1.4, tint: found.has(s.id) ? 'coral' : 'marigold' }))));
+    flags.refresh(secrets.filter((s) => s.kind !== 'picture' && (found.has(s.id) || hinted.has(s.id))).flatMap((s) => s.spots.map((spot) => ({ x: spot.x, y: spot.y, z: layerHeight(country.heights, spot.x, spot.y), yaw: 0.5, size: 1, tint: found.has(s.id) ? 'coral' : 'marigold' }))));
   };
 }

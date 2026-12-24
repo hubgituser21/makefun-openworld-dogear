@@ -1,7 +1,7 @@
 // The printed roads. Each one is walked out by a small planner that dislikes climbing and hates getting
 // wet, and gladly joins a road that is already there; where it must cross a river it builds a bridge.
 import { DEEP, WIDE } from './map-sheet.js';
-import { placeById } from './places-with-names.js';
+import { placeById } from './24-landmarks-9-towns.js';
 import { nearestRiver } from './rivers-run-to-the-sea.js';
 import { smoothHeight } from './hills-of-stacked-paper.js';
 

@@ -6,7 +6,7 @@ import { foldedDistance } from '../fold/walk-across-the-crease.js';
 import { findTheWay } from '../find/route-over-folded-land.js';
 import { weighNow } from '../find/walk-or-fold-route-costs.js';
 import { CREASE_EVERY, DEEP, WIDE } from '../land/map-sheet.js';
-import { LANDMARKS, TOWNS, placeById } from '../land/places-with-names.js';
+import { LANDMARKS, TOWNS, placeById } from '../land/24-landmarks-9-towns.js';
 import { depthAt } from '../land/print-the-country.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
 import { PROBLEMS, isAtLandmark } from '../play/every-landmark-wants-a-fold.js';
@@ -22,12 +22,12 @@ function* wait(seconds) {
 }
 
 /** Let the fold in hand finish what it is doing. */
-function* settle(j) {
+export function* settle(j) {
   for (let n = 0; n < 900 && j.folds.lift && j.folds.lift.doing !== 'hold'; n += 1) yield { wish: STILL };
 }
 
 /** Follow the route finder's line to a place until `there` says so. */
-function* goTo(j, place, there, tries = 12) {
+export function* goTo(j, place, there, tries = 12) {
   for (let n = 0; n < tries && !there(); n += 1) {
     const route = findTheWay(j.chart, j.country, { folds: { shut: j.folds.shut, lift: null }, water: j.water, tears: j.tears, wheel: j.walker.riding }, j.walker, place);
     if (!route) return false;
@@ -60,7 +60,7 @@ function* goTo(j, place, there, tries = 12) {
   return there();
 }
 
-function* openEverything(j) {
+export function* openEverything(j) {
   if (j.folds.lift?.doing === 'hold') pinchTheMap(j);
   while (j.folds.lift) yield { wish: STILL };
   while (j.folds.shut.length > 0) {
@@ -75,7 +75,7 @@ function* raiseStrip(j, strip) {
   return true;
 }
 
-function* shutStrip(j, strip) {
+export function* shutStrip(j, strip) {
   if (!(yield* raiseStrip(j, strip))) return false;
   clipTheFold(j);
   while (j.folds.lift) yield { wish: STILL };

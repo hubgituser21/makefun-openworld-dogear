@@ -1,15 +1,20 @@
-// Sets a journey up for a picture: walk somewhere, face a way, raise a fold with the game's own hands and
+// Sets a journey up for a picture. Four moments have names; for anything else, say where and how: walk somewhere, face a way, raise a fold with the game's own hands and
 // let the same simulation run until the moment asked for.
 import { raise, closeFold } from '../fold/raise-hold-close.js';
 import { handInTheAtlas } from '../play/endings-from-what-stays-folded.js';
 import { groundAt } from '../land/print-the-country.js';
-import { placeById } from '../land/places-with-names.js';
+import { placeById } from '../land/24-landmarks-9-towns.js';
+import { MOMENTS, stageMoment } from './four-moments-of-one-survey.js';
 import { mountOrDismount, passTime } from '../play/the-journey.js';
 import { planAtOnce } from '../find/keep-the-route-fresh.js';
 
 const STEP = 1 / 60;
 
 export function stageShot(journey, query, layout) {
+  if (MOMENTS[query.get('shot')]) {
+    stageMoment(query.get('shot'), journey, layout, query);
+    return;
+  }
   const number = (name, fallback) => (query.has(name) ? Number(query.get(name)) : fallback);
   const { walker, dog, camera, folds, country } = journey;
   walker.x = number('x', walker.x);

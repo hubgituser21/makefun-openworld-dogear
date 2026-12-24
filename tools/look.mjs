@@ -13,7 +13,8 @@ try {
   for (const look of looks) {
     const cut = look.indexOf('=');
     const began = Date.now();
-    await edge.visit(`?shot=1&${look.slice(cut + 1)}`);
+    const query = look.slice(cut + 1);
+    await edge.visit(query.startsWith('shot=') ? `?${query}` : `?shot=1&${query}`);
     const picture = await edge.picture();
     writeFileSync(join(folder, `${look.slice(0, cut)}.jpg`), picture);
     console.log(look.slice(0, cut), `${picture.length} bytes`, `${Date.now() - began} ms`, edge.problems.join('\n'));

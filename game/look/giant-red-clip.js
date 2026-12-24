@@ -3,10 +3,11 @@
 import { chain, grow, shift, turnX, turnY } from './matrix.js';
 
 /** How far along the crease from the walker the clip bites, so it never stands in the way. */
-export const CLIP_ASIDE = 58;
+export const CLIP_ASIDE = 82;
 const WIRE = 2.9;
-/** The whole clip stands this much taller than it is drawn below. */
-const GROWN = 1.45;
+/** Held open it towers over the crease; once it has bitten it settles to the size of a church. */
+const GROWN = 1.9;
+const SETTLED = 0.95;
 
 /** A bend of the wire from angle `from` to `to` round a point. */
 const bend = (x, y, r, from, to, steps = 9) => Array.from({ length: steps + 1 }, (_, i) => {
@@ -28,9 +29,11 @@ export function cutClip(cut) {
   return { tongue: cut(bent(inner, (y) => 2.5 + y * 0.1)), loop: cut(bent(outer, (y) => -2.5 - y * 0.05)) };
 }
 
-/** The clip on a crease at a world spot; `bite` runs from 0 (held open) to 1 (shut tight). */
-export function poseClip(shapes, x, y, z, axis, bite, towards = 1) {
-  const upright = chain(shift(x, y + (1 - bite) * 40, z), grow(GROWN), turnY((axis === 0 ? Math.PI / 2 : 0) + (towards < 0 ? 0 : Math.PI)), turnX(0.1));
+/** The clip on a crease at a world spot; `bite` runs from 0 (held open) to 1 (shut tight), and `tuck`
+ * from 0 (the strip still stands) to 1 (it is gone). */
+export function poseClip(shapes, x, y, z, { axis, side }, bite, tuck) {
+  const size = GROWN + (SETTLED - GROWN) * tuck;
+  const upright = chain(shift(x, y + (1 - bite) * 40, z), grow(size), turnY((axis === 0 ? Math.PI / 2 : 0) + (side < 0 ? 0 : Math.PI)), turnX(0.1));
   return [
     { shape: shapes.tongue, pose: chain(upright, turnX(0.34 * (1 - bite))) },
     { shape: shapes.loop, pose: chain(upright, turnX(-0.2 * (1 - bite))) },

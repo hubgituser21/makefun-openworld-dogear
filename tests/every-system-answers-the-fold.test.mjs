@@ -8,7 +8,7 @@ import { isInShade, windAt } from '../game/fold/standing-land-stops-the-wind.js'
 import { foldedDistance } from '../game/fold/walk-across-the-crease.js';
 import { tearUnder } from '../game/fold/third-fold-tears-the-paper.js';
 import { findTheWay } from '../game/find/route-over-folded-land.js';
-import { placeById } from '../game/land/places-with-names.js';
+import { placeById } from '../game/land/24-landmarks-9-towns.js';
 import { depthAt, printTheCountry } from '../game/land/print-the-country.js';
 import { RIVERS } from '../game/land/rivers-run-to-the-sea.js';
 import { isTuckedAway } from '../game/fold/what-the-fold-hides.js';

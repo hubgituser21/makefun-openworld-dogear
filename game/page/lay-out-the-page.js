@@ -48,7 +48,7 @@ export function layOutThePage(pocket, journey) {
       stampCard(journey);
       news(journey);
       choice(journey);
-      if (bigMap.isOpen()) bigMap.draw();
+      if (bigMap.isOpen()) bigMap.draw(now);
     },
     titlePage: (begin) => layTitlePage(page, begin),
     /** The cover of the survey: the slogan above, and below it everything the sheet holds. */

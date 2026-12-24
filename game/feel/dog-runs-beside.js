@@ -12,9 +12,11 @@ export function createDog(walker) {
 
 export function runBeside(dog, walker, dt, country, folds) {
   // Near a crease with one fold left in it he will not go first.
-  const ahead = dog.afraid ? -5 : 2.5 + walker.speed * 0.34;
+  // Beside the tall wheel he runs out in front, on the open side, where he can be seen and not run over.
+  const ahead = dog.afraid ? -5 : 2.5 + walker.speed * (walker.riding ? 0.56 : 0.34);
+  const aside = walker.riding ? -9 : 5.4 * dog.side;
   const [sin, cos] = [Math.sin(walker.yaw), Math.cos(walker.yaw)];
-  const spot = stepAcross(folds, { x: walker.x, y: walker.y }, sin * ahead + cos * 5.4 * dog.side, cos * ahead - sin * 5.4 * dog.side);
+  const spot = stepAcross(folds, { x: walker.x, y: walker.y }, sin * ahead + cos * aside, cos * ahead - sin * aside);
   if (foldedDistance(folds, dog, walker) > 130) {
     dog.x = spot.x;
     dog.y = spot.y;

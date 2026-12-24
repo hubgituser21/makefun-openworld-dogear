@@ -5,7 +5,7 @@ import { foldedDistance } from '../fold/walk-across-the-crease.js';
 import { isTuckedAway } from '../fold/what-the-fold-hides.js';
 import { findTheWay } from '../find/route-over-folded-land.js';
 import { layerHeight } from '../land/hills-of-stacked-paper.js';
-import { placeById } from '../land/places-with-names.js';
+import { placeById } from '../land/24-landmarks-9-towns.js';
 import { RESIDENTS } from './residents-with-names.js';
 import { tell } from './news-of-the-moment.js';
 

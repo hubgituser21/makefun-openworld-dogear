@@ -1,12 +1,11 @@
 // DOGEAR. Fold the map: the land folds too.
-import './fold/fold-the-map-fold-the-land.js';
+import { passTime, setOut, waitAtTheTitle } from './play/the-journey.js';
+import { letDown } from './fold/raise-hold-close.js';
 import { listen } from './feel/keys-and-mouse.js';
 import { lookingFrom, turnCamera } from './feel/camera-frames-the-distance.js';
 import { keepTheRouteFresh } from './find/keep-the-route-fresh.js';
 import { printTheCountry } from './land/print-the-country.js';
 import { layOutThePage } from './page/lay-out-the-page.js';
-import { letDown } from './fold/raise-hold-close.js';
-import { passTime, setOut, waitAtTheTitle } from './play/the-journey.js';
 import { obeyTheHands } from './play/what-the-keys-do.js';
 import { setUpThePage } from './look/set-up-the-page.js';
 import { listenToTheLand } from './sound/listen-to-the-land.js';

@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { kilometres, weighNow } from '../game/find/walk-or-fold-route-costs.js';
 import { slideShut } from '../game/fold/fold-the-map-fold-the-land.js';
 import { foldedDistance } from '../game/fold/walk-across-the-crease.js';
-import { LANDMARKS, placeById } from '../game/land/places-with-names.js';
+import { LANDMARKS, placeById } from '../game/land/24-landmarks-9-towns.js';
 import { printTheCountry } from '../game/land/print-the-country.js';
 import { handInTheAtlas } from '../game/play/endings-from-what-stays-folded.js';
 import { PAR_FOLDS, clipTheFold, passTime, pinchTheMap, setOut } from '../game/play/the-journey.js';

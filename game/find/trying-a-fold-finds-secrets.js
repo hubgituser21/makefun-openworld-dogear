@@ -28,7 +28,7 @@ const REWARDS = {
     secret.saves = metresSaved(journey, secret);
     // A finished sign is a printed crease: folding there never wears the paper again.
     for (const at of [secret.a, secret.b]) journey.printedCreases.add(creaseKey(secret.axis, at));
-    return [`SAVES ${secret.saves} M`, 'TWO HALVES MEET. THIS CREASE WILL NEVER WEAR OUT'];
+    return [`SAVES ${secret.saves} M`, 'TWO HALF SIGNS MEET. THIS CREASE NEVER WEARS'];
   },
   picture(journey, secret) {
     const near = (other) => Math.min(...other.spots.map((p) => Math.hypot(p.x - secret.picture.x, p.y - secret.picture.y)));

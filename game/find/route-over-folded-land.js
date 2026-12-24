@@ -5,7 +5,7 @@ import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
 import { TEAR_HALF, tearUnder } from '../fold/third-fold-tears-the-paper.js';
 import { CELL, COLUMNS, DEEP, MARGIN, ROWS, WIDE, clamp } from '../land/map-sheet.js';
 import { depthAt, WADE } from '../land/print-the-country.js';
-import { LANDMARKS } from '../land/places-with-names.js';
+import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { solidRound } from '../feel/walls-and-trunks-are-solid.js';
 import { WALK_SPEED, speedOver } from '../feel/steps-with-weight.js';
 import { WHEEL_WADES, wheelSpeedOver } from '../feel/wheel-leans-into-turns.js';

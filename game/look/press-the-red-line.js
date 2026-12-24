@@ -8,7 +8,8 @@ const ROADS = 0;
 
 export function createLinePress(gl, texture, plate, pocketMap, pocketTexture) {
   const pen = pocketMap.getContext('2d');
-  let inkIsWet = false;
+  const patch = document.createElement('canvas');
+  const wet = [];
   const send = (box) => {
     const [w, h] = [box.right - box.left + 1, box.bottom - box.top + 1];
     if (w <= 0 || h <= 0) return;
@@ -26,6 +27,8 @@ export function createLinePress(gl, texture, plate, pocketMap, pocketTexture) {
     pen.beginPath();
     points.forEach(([x, y], i) => (i ? pen.lineTo(x, y) : pen.moveTo(x, y)));
     pen.stroke();
+    const [xs, ys] = [points.map((p) => p[0]), points.map((p) => p[1])];
+    if (colour === 'cream') wet.push([Math.min(...xs) - width, Math.min(...ys) - width, Math.max(...xs) + width, Math.max(...ys) + width]);
   };
   return {
     /** Print everything the wheel has rolled since the last picture. */
@@ -34,7 +37,6 @@ export function createLinePress(gl, texture, plate, pocketMap, pocketTexture) {
         send(pressLine(plate, MEASURED, piece));
         stroke(piece, 'cream', 9);
         stroke(piece, 'coral', 5);
-        inkIsWet = true;
       }
       for (const road of measured.opened.splice(0)) {
         for (const line of road.pieces) {
@@ -43,15 +45,18 @@ export function createLinePress(gl, texture, plate, pocketMap, pocketTexture) {
           stroke(line, 'cream', 17);
           stroke(line, 'coral', 9);
         }
-        inkIsWet = true;
       }
     },
-    /** The map in the hands is a picture on the card; send it again only when it is about to be read. */
+    /** The map in the hands is a picture on the card: send over the wet patches, a few to a frame. */
     dryTheMap() {
-      if (!inkIsWet) return;
-      inkIsWet = false;
+      if (wet.length === 0) return;
       gl.bindTexture(gl.TEXTURE_2D, pocketTexture);
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, pocketMap);
+      for (const [x0, y0, x1, y1] of wet.splice(0, 6)) {
+        const [x, y] = [Math.max(0, Math.floor(x0)), Math.max(0, Math.floor(y0))];
+        [patch.width, patch.height] = [Math.min(pocketMap.width, Math.ceil(x1)) - x, Math.min(pocketMap.height, Math.ceil(y1)) - y];
+        patch.getContext('2d').drawImage(pocketMap, -x, -y);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, gl.RGBA, gl.UNSIGNED_BYTE, patch);
+      }
       gl.generateMipmap(gl.TEXTURE_2D);
     },
   };

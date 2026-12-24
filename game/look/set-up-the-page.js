@@ -38,7 +38,7 @@ export function setUpThePage(canvas, country, journey) {
   const paint = (now) => {
     const scene = composer.compose(now);
     press.press(now.measured);
-    if (scene.pocketMap) press.dryTheMap();
+    press.dryTheMap();
     painter.paint(scene);
   };
   frameTheDistance(journey.camera, journey.walker, 0.02, country, journey.folds);

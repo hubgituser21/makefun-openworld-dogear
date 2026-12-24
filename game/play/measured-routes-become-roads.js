@@ -2,7 +2,7 @@
 // good as printed: quicker underfoot, on the route finder's chart, and used by neighbours and herds.
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
 import { chartRoad } from '../find/route-over-folded-land.js';
-import { PLACES } from '../land/places-with-names.js';
+import { PLACES } from '../land/24-landmarks-9-towns.js';
 import { roadFinder } from '../land/where-things-grow.js';
 import { tell } from './news-of-the-moment.js';
 import { remark } from './residents-remark-on-your-folds.js';

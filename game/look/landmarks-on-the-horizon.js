@@ -2,7 +2,7 @@
 // turns the wheels that turn, and raises a round red seal over every one that is already in the atlas.
 import { seamRise } from '../fold/seams-meet-at-the-crease.js';
 import { layerHeight } from '../land/hills-of-stacked-paper.js';
-import { LANDMARKS, placeById } from '../land/places-with-names.js';
+import { LANDMARKS, placeById } from '../land/24-landmarks-9-towns.js';
 import { paperShape } from './cut-paper-shapes.js';
 import { DOWNS_LANDMARKS, DOWNS_MOVING } from './landmarks-of-the-downs.js';
 import { WOOD_LANDMARKS } from './landmarks-of-the-wood.js';

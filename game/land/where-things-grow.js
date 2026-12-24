@@ -2,7 +2,7 @@
 // too steep to stand on, or in somebody's square.
 import { DEEP, MARGIN, SEA, WIDE } from './map-sheet.js';
 import { layerHeight, slopeAt } from './hills-of-stacked-paper.js';
-import { LANDMARKS, START, TOWNS } from './places-with-names.js';
+import { LANDMARKS, START, TOWNS } from './24-landmarks-9-towns.js';
 import { nearestRiver } from './rivers-run-to-the-sea.js';
 import { REGIONS, regionIndexAt } from './six-regions.js';
 import { noiseAt, seededRandom } from './seeded-noise.js';

@@ -1,6 +1,6 @@
 // The price of a fold. Everything between the two creases is gone until it opens: towers, towns, bridges,
 // people, and every river below the place where the strip swallowed it.
-import { LANDMARKS, TOWNS } from '../land/places-with-names.js';
+import { LANDMARKS, TOWNS } from '../land/24-landmarks-9-towns.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
 
 const inStrip = (strip, x, y) => {

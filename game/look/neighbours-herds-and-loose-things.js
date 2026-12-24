@@ -72,7 +72,7 @@ export function gatherTheCrowd(standing, journey) {
       const carried = Object.values(satchel).join();
       if (!looseMoved && lately === carried) return;
       lately = looseMoved ? null : carried;
-      kinds.forEach((kind, i) => loose[i].refresh(things.filter((thing) => thing.kind === kind).map((thing) => ({ x: thing.x, y: thing.y, z: thing.z, yaw: thing.yaw + thing.spin, size: thing.doing === 'taken' ? 0 : thing.size }))));
+      kinds.forEach((kind, i) => loose[i].refresh(things.filter((thing) => thing.kind === kind).map((thing) => ({ x: thing.x, y: thing.y, z: thing.z, yaw: thing.yaw + thing.spin, size: thing.doing === 'taken' ? 0 : thing.size * 0.6 }))));
     },
   };
 }
