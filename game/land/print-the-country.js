@@ -1,5 +1,6 @@
 // Prints the whole country once, in order: hills and rivers, then roads, then everything that grows, and
 // answers the questions walkers ask about the ground.
+import { isDry } from '../fold/rivers-stop-in-a-fold.js';
 import { seamRise } from '../fold/seams-meet-at-the-crease.js';
 import { footHeight, printHills, smoothHeight } from './hills-of-stacked-paper.js';
 import { CELL, COLUMNS, ROWS, SEA, clamp } from './map-sheet.js';
@@ -37,19 +38,19 @@ export function groundAt(country, folds, x, y) {
   return Math.max(ground, bridge ? bridge.level + DECK.above : -Infinity) + seamRise(folds, country.heights, x, y);
 }
 
-/** How deep the water is at a map point: 0 on land and on bridges. `dryFrom` is each river's last wet metre. */
-export function depthAt(country, x, y, dryFrom = null) {
+/** How deep the water is at a map point: 0 on land and on bridges. `beds` says which reaches are dry. */
+export function depthAt(country, x, y, beds = null) {
   if (bridgeAt(country, x, y)) return 0;
   const k = Math.round(clamp(y / CELL, 0, ROWS)) * (COLUMNS + 1) + Math.round(clamp(x / CELL, 0, COLUMNS));
   const { away, river, run, level } = country.rivers;
   let water = SEA;
-  if (away[k] < 24 && level[k] > SEA + 0.4) water = dryFrom && run[k] > dryFrom[river[k]] ? -Infinity : level[k];
+  if (away[k] < 24 && level[k] > SEA + 0.4) water = isDry(beds, river[k], run[k]) ? -Infinity : level[k];
   return Math.max(0, water - smoothHeight(country.heights, x, y));
 }
 
 /** What the ground is like to walk on. */
 export function footingAt(country, x, y) {
   if (bridgeAt(country, x, y)) return 'planks';
-  if (country.roadAway(x, y) < 5) return 'road';
+  if (country.roadAway(x, y) < 5 || country.measuredAway?.(x, y) < 5) return 'road';
   return REGIONS[regionIndexAt(x, y)].footing;
 }

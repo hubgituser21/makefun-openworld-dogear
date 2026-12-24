@@ -5,18 +5,6 @@ import { lookFrom, parallelLens, place, times } from './matrix.js';
 const NEAR = { size: 2048, half: 95 };
 const FAR = { size: 4096, half: 1150 };
 
-/** Which way the sun stands at an hour of the day (6 to 20), pointing from the ground to the sun. */
-export function sunAt(hour, out = [0, 1, 0]) {
-  const day = Math.min(1, Math.max(0, (hour - 5.4) / 15.2));
-  const high = 0.2 + 0.62 * Math.sin(day * Math.PI);
-  // East, then round by the south, then west; it never stands in the north.
-  const round = Math.PI * (0.06 + 0.88 * day);
-  out[0] = Math.cos(round) * Math.cos(high);
-  out[1] = Math.sin(high);
-  out[2] = Math.sin(round) * Math.cos(high);
-  return out;
-}
-
 function shadowSheet(gl, size) {
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);

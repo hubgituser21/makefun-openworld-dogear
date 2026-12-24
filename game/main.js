@@ -3,7 +3,7 @@ import './fold/fold-the-map-fold-the-land.js';
 import { listen } from './feel/keys-and-mouse.js';
 import { lookingFrom, turnCamera } from './feel/camera-frames-the-distance.js';
 import { printTheCountry } from './land/print-the-country.js';
-import { chooseStrip, clipTheFold, openLastFold, passTime, pinchTheMap, setOut } from './play/the-journey.js';
+import { chooseStrip, clipTheFold, openFold, passTime, pinchTheMap, setOut } from './play/the-journey.js';
 import { setUpThePage } from './look/set-up-the-page.js';
 import { stageShot } from './shots/stage-a-shot.js';
 
@@ -28,7 +28,7 @@ if (query.has('shot')) {
     for (const code of seen.pressed) {
       if (code === 'KeyF') pinchTheMap(journey);
       if (code === 'KeyE') clipTheFold(journey);
-      if (code === 'KeyR') openLastFold(journey);
+      if (code === 'KeyR') openFold(journey);
     }
     journey.foldWidth = Math.max(50, Math.min(1200, journey.foldWidth - seen.wheel * 50));
     journey.strip = hands.held('KeyQ') && !journey.folds.lift ? chooseStrip(journey) : null;

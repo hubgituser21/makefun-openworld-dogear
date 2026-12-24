@@ -4,10 +4,12 @@ import { groundAt, depthAt, footingAt, WADE } from '../land/print-the-country.js
 import { keepOnSheet } from '../land/map-sheet.js';
 import { slopeAt } from '../land/hills-of-stacked-paper.js';
 import { stepAcross } from '../fold/walk-across-the-crease.js';
+import { pushOutOfThings } from './walls-and-trunks-are-solid.js';
+import { tearUnder } from '../fold/third-fold-tears-the-paper.js';
 
 /** pace: share of full speed. stride: metres per double step. bounce: how high the body rides. */
 export const FOOTING = {
-  road: { pace: 1.22, stride: 7.6, bounce: 0.2 },
+  road: { pace: 1.3, stride: 7.6, bounce: 0.2 },
   planks: { pace: 1.1, stride: 6.4, bounce: 0.16 },
   stubble: { pace: 1, stride: 6.6, bounce: 0.26 },
   leaf: { pace: 0.94, stride: 6, bounce: 0.3 },
@@ -22,7 +24,7 @@ const GATHER = 34;
 const SPEND = 46;
 
 export function createWalker(x, y) {
-  return { x, y, vx: 0, vz: 0, yaw: Math.PI, lean: 0, pitch: 0, stride: 0, height: 0, climb: 0, speed: 0, footing: 'road', travelled: 0, slope: { x: 0, y: 0 } };
+  return { x, y, vx: 0, vz: 0, yaw: Math.PI, lean: 0, pitch: 0, stride: 0, height: 0, climb: 0, speed: 0, footing: 'road', travelled: 0, riding: false, rolled: 0 };
 }
 
 const turnTowards = (from, to, most) => {
@@ -30,16 +32,24 @@ const turnTowards = (from, to, most) => {
   return from + Math.max(-most, Math.min(most, d));
 };
 
+const incline = { x: 0, y: 0 };
+
+/** How fast the walk goes at a map point in a direction { dx, dy } of length 1. */
+export function speedOver(country, x, y, dx, dy, water = null) {
+  slopeAt(country.heights, x, y, incline);
+  const uphill = incline.x * dx + incline.y * dy;
+  const breath = uphill > 0 ? 1 / (1 + 1.5 * uphill) : 1 + Math.min(0.22, -uphill * 0.4);
+  const wading = 1 - 0.45 * Math.min(1, depthAt(country, x, y, water) / WADE);
+  return WALK_SPEED * FOOTING[footingAt(country, x, y)].pace * breath * wading;
+}
+
 /** One step of walking. `wish` is a direction in the world, its length 0 to 1. */
-export function walk(walker, wish, running, dt, country, folds, dryFrom) {
+export function walk(walker, wish, running, dt, { country, folds, water = null, tears = [], solids = null }) {
   walker.footing = footingAt(country, walker.x, walker.y);
   const footing = FOOTING[walker.footing];
-  slopeAt(country.heights, walker.x, walker.y, walker.slope);
   const size = Math.hypot(wish.x, wish.z);
-  const uphill = size > 0.01 ? (walker.slope.x * wish.x + walker.slope.y * wish.z) / size : 0;
-  const breath = uphill > 0 ? 1 / (1 + 1.5 * uphill) : 1 + Math.min(0.22, -uphill * 0.4);
-  const wading = 1 - 0.45 * Math.min(1, depthAt(country, walker.x, walker.y, dryFrom) / WADE);
-  const top = (running ? RUN_SPEED : WALK_SPEED) * footing.pace * breath * wading;
+  const [ex, ez] = size > 0.01 ? [wish.x / size, wish.z / size] : [0, 0];
+  const top = speedOver(country, walker.x, walker.y, ex, ez, water) * (running ? RUN_SPEED / WALK_SPEED : 1);
   const [tx, tz] = [wish.x * top, wish.z * top];
   const [dx, dz] = [tx - walker.vx, tz - walker.vz];
   const gap = Math.hypot(dx, dz);
@@ -49,10 +59,11 @@ export function walk(walker, wish, running, dt, country, folds, dryFrom) {
     walker.vz += (dz / gap) * change;
   }
   const before = { x: walker.x, y: walker.y };
-  const free = (p) => depthAt(country, p.x, p.y, dryFrom) < WADE;
+  const free = (p) => depthAt(country, p.x, p.y, water) < WADE && !tearUnder(tears, p.x, p.y);
   const tries = [[walker.vx, walker.vz], [walker.vx, 0], [0, walker.vz]];
   for (const [vx, vz] of tries) {
     const next = keepOnSheet(stepAcross(folds, { x: before.x, y: before.y }, vx * dt, vz * dt));
+    if (solids) pushOutOfThings(solids, folds, next);
     if (!free(next) && free(before)) continue;
     walker.x = next.x;
     walker.y = next.y;

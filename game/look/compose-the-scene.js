@@ -86,7 +86,7 @@ export function createComposer(gl, country) {
         parts.push(...poseClip(shapes.clip, x, ground - 3, z, fold.axis, bite));
       }
       return {
-        folds, camera, time: journey.time, hour: journey.hour, dry: journey.dryFrom, walker: here, figures: parts,
+        folds, camera, time: journey.time, hour: journey.hour, dry: journey.water, walker: here, figures: parts,
         crease: folds.lift ? [folds.lift.axis, folds.lift.a, folds.lift.b, 1] : journey.strip ? [journey.strip.axis, journey.strip.a, journey.strip.b, 1] : null,
         pocketMap: journey.holding > 0.02 ? poseMapInHands(stand, walker, journey.holding) : null,
       };

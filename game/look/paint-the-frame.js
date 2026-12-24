@@ -5,7 +5,8 @@ import { TILE } from '../land/contours-cut-the-layers.js';
 import { CELL, COLUMNS, ROWS } from '../land/map-sheet.js';
 import { lens, lookFrom, place, times } from './matrix.js';
 import { createSky, skyPapers } from './sky-of-cut-paper.js';
-import { createShadows, sunAt } from './sun-and-long-shadows.js';
+import { sunAt } from '../play/daylight-runs-out.js';
+import { createShadows } from './sun-and-long-shadows.js';
 import { makeTexture } from './webgl-program.js';
 
 const TILE_HALF = (TILE * CELL) / 2;
@@ -59,7 +60,7 @@ export function createFramePainter(gl, { land, water, standing, figures, heights
       program.set('uSkyHigh', papers.high);
       program.set('uTime', scene.time);
       program.set('uPixel', (2 * Math.tan(scene.camera.lens / 2)) / gl.drawingBufferHeight);
-      program.set('uDry', scene.dry);
+      program.set('uDry', scene.dry.flatMap((bed) => [bed.from, bed.to]));
       program.set('uCrease', scene.crease ?? [0, 0, 0, 0]);
       program.set('uShadowNear', shadows.near.view);
       program.set('uShadowFar', shadows.far.view);

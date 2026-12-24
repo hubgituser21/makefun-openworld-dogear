@@ -13,13 +13,14 @@ const WATER_VERTEX = groundVertex('out vec3 vNormal; out float vRun; out vec2 vW
 
 const WATER_FRAGMENT = `
 in vec2 vMap; in vec3 vAt; in vec3 vNormal; in float vRun; in vec2 vWater;
-uniform sampler2D uLines; uniform float uDry[4]; uniform float uTime;
+uniform sampler2D uLines; uniform vec2 uDry[3]; uniform float uTime;
 out vec4 colour;
 ${LIGHT_ON_PAPER_GLSL}
 void main() {
   int river = int(vWater.x + 0.5);
-  float past = vRun - uDry[river];
-  if (river < 3 && past > 0.0) discard;
+  // `past`: how far inside the drained reach this water would be; the ends of the water are round.
+  float past = river < 3 ? min(vRun - uDry[river].x, uDry[river].y - vRun) : -100.0;
+  if (past > 0.0) discard;
   float wide = max(fwidth(vMap.x), fwidth(vMap.y));
   float middle = (1.0 - texture(uLines, vMap / vec2(${WIDE}.0, ${DEEP}.0)).g) * ${LINE_REACH.toFixed(1)};
   float depth = river < 3 ? (8.6 - middle) * 0.7 : vWater.y / 10.0;

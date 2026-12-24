@@ -9,9 +9,11 @@ import { foldedDistance } from '../game/fold/walk-across-the-crease.js';
 import { DEEP, WIDE } from '../game/land/map-sheet.js';
 import { depthAt, groundAt, printTheCountry, WADE } from '../game/land/print-the-country.js';
 import { seededRandom } from '../game/land/seeded-noise.js';
+import { sortSolids } from '../game/feel/walls-and-trunks-are-solid.js';
 import { createWalker, walk } from '../game/feel/steps-with-weight.js';
 
 const country = printTheCountry();
+const solids = sortSolids(country);
 const STEP = 1 / 60;
 const settle = (folds) => {
   for (let i = 0; i < 600 && folds.lift; i += 1) {
@@ -106,7 +108,7 @@ test('wandering at random over folds never falls through, drowns or sticks', () 
       }
       if (i % 300 === 150) closeFold(folds);
       moveFold(folds, STEP);
-      still += walk(walker, wish, chance() < 0.5, STEP, country, folds, null);
+      still += walk(walker, wish, chance() < 0.5, STEP, { country, folds, solids });
       assert.ok(Number.isFinite(walker.x + walker.y + walker.height), 'the walker is somewhere');
       assert.ok(!Number.isNaN(slideShut(folds, 0, walker.x)) && !Number.isNaN(slideShut(folds, 1, walker.y)), 'never inside a tucked strip');
       assert.ok(walker.height > groundAt(country, folds, walker.x, walker.y) - 1, 'never under the ground');

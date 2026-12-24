@@ -11,7 +11,8 @@ export function createDog(walker) {
 }
 
 export function runBeside(dog, walker, dt, country, folds) {
-  const ahead = 2.5 + walker.speed * 0.34;
+  // Near a crease with one fold left in it he will not go first.
+  const ahead = dog.afraid ? -5 : 2.5 + walker.speed * 0.34;
   const [sin, cos] = [Math.sin(walker.yaw), Math.cos(walker.yaw)];
   const spot = stepAcross(folds, { x: walker.x, y: walker.y }, sin * ahead + cos * 5.4 * dog.side, cos * ahead - sin * 5.4 * dog.side);
   if (foldedDistance(folds, dog, walker) > 130) {
@@ -20,7 +21,7 @@ export function runBeside(dog, walker, dt, country, folds) {
   }
   const [dx, dz] = [slideShut(folds, 0, spot.x) - slideShut(folds, 0, dog.x) || 0, slideShut(folds, 1, spot.y) - slideShut(folds, 1, dog.y) || 0];
   const far = Math.hypot(dx, dz);
-  const wish = far < 1.4 && walker.speed < 1 ? 0 : Math.min(32, far * 3.2);
+  const wish = far < 1.4 && walker.speed < 1 ? 0 : Math.min(Math.max(32, walker.speed * 1.25 + 6), far * 3.2);
   const pull = Math.min(1, 7 * dt);
   dog.vx += ((far > 0.01 ? (dx / far) * wish : 0) - dog.vx) * pull;
   dog.vz += ((far > 0.01 ? (dz / far) * wish : 0) - dog.vz) * pull;
