@@ -7,6 +7,7 @@ import { CELL, DEEP, LAYER, WIDE } from '../land/map-sheet.js';
 import { LIGHT_ON_PAPER_GLSL } from './light-on-paper.js';
 import { LINE_REACH } from './print-paper-and-lines.js';
 import { MAP_SIGNS_GLSL } from './signs-a-map-maker-stamps.js';
+import { TORN_PAPER_GLSL } from './torn-paper-gorge.js';
 import { makeProgram } from './webgl-program.js';
 
 /** The corners of land and water alike, carried by the fold; `own` fills in what each one passes on. */
@@ -18,11 +19,12 @@ layout(location = 3) in vec4 aEdge;
 uniform mat4 uView;
 ${FOLD_THE_LAND_GLSL}
 ${SEAM_RISE_GLSL}
+${TORN_PAPER_GLSL}
 out vec2 vMap; out vec3 vAt; ${passes}
 void main() {
   vec2 p = aMap / 20.0;
   vec2 middle = (aCell + 0.5) * ${CELL.toFixed(1)};
-  Folded f = foldTheLand(p, middle, aHigh.x / 100.0 + seamRise(p, middle));
+  Folded f = foldTheLand(p, middle, aHigh.x / 100.0 + seamRise(p, middle) - tearDrop(p));
   vMap = p;
   vAt = f.at;
   ${own}
@@ -39,12 +41,13 @@ const LAND_VERTEX = groundVertex('out vec3 vNormal; out vec3 vHill; out vec2 vHi
 
 const LAND_FRAGMENT = `
 in vec2 vMap; in vec3 vAt; in vec3 vNormal; in vec3 vHill; in vec2 vHigh; in vec3 vEdge; in float vLean;
-uniform sampler2D uPaper; uniform sampler2D uLines; uniform sampler2D uInk;
+uniform sampler2D uPaper; uniform sampler2D uLines; uniform sampler2D uInk; uniform sampler2D uHidden;
 uniform vec4 uCrease;   // axis, a, b of the fold being chosen, how strongly to show it
 uniform float uPixel;   // how wide one dot of the screen is, a metre away
 out vec4 colour;
 ${LIGHT_ON_PAPER_GLSL}
 ${MAP_SIGNS_GLSL}
+${TORN_PAPER_GLSL}
 const vec3 NAVY = vec3(0.110, 0.165, 0.314);
 const vec3 CREAM = vec3(0.992, 0.953, 0.855);
 const vec3 CORAL = vec3(0.910, 0.294, 0.208);
@@ -108,6 +111,16 @@ void main() {
   ink = mix(ink, CORAL * 0.92, 1.0 - smoothstep(2.6, 2.6 + soft, measured));
   float name = cut ? 0.0 : texture(uInk, uv).r;
   ink = mix(ink, NAVY, 0.88 * smoothstep(0.32, 0.60, name));
+  vec2 hidden = texture(uHidden, uv).rg;
+  // Half signs lie open to anyone who walks past; the great pictures need the land on its feet.
+  ink = mix(ink, vec3(0.78, 0.20, 0.16), 0.9 * smoothstep(0.30, 0.62, hidden.g));
+  ink = mix(ink, NAVY, 0.86 * smoothstep(0.30, 0.60, hidden.r) * smoothstep(0.45, 0.95, vLean));
+  float torn = tornAway(vMap);
+  if (torn < 16.0) {
+    float ragged = torn + 3.2 * (grain(vMap * 0.22) - 0.5) + 1.4 * (grain(vMap * 1.3) - 0.5);
+    if (taped(vMap) > 0.5) ink = mix(vec3(1.0, 0.93, 0.70), vec3(0.98, 0.80, 0.42), step(0.5, fract((vMap.x + vMap.y) / 5.0)) * 0.35);
+    else ink = mix(mix(vec3(0.07, 0.10, 0.20), vec3(0.20, 0.16, 0.24), smoothstep(0.0, 8.0, ragged)), mix(vec3(1.0, 0.99, 0.95), ink, smoothstep(10.6, 11.4, ragged)), smoothstep(7.8, 8.3, ragged));
+  }
   if (uCrease.w > 0.0) {
     float t = uCrease.x == 0.0 ? vMap.x : vMap.y;
     float s = uCrease.x == 0.0 ? vMap.y : vMap.x;

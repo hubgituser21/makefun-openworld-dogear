@@ -8,7 +8,8 @@ import { tearUnder } from '../fold/third-fold-tears-the-paper.js';
 import { restOnGround } from './steps-with-weight.js';
 import { pushOutOfThings } from './walls-and-trunks-are-solid.js';
 
-export const WHEEL_ROUND = 7.4;
+/** Metres rolled in one turn of the big wheel. */
+export const WHEEL_ROUND = 30.2;
 /** Full speed on each kind of ground, in metres a second. */
 const WHEEL_SPEED = { road: 40, planks: 30, stubble: 27, leaf: 21, snow: 13, rock: 20, mud: 12, salt: 32 };
 const TOO_DEEP = 1.1;

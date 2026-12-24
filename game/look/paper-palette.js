@@ -9,11 +9,13 @@ export const INKS = {
   navy: '#1c2a50',
 };
 
+const mixed = new Map();
+
 /** A colour as three numbers from 0 to 1. */
 export function inkRgb(colour) {
   if (Array.isArray(colour)) return colour;
-  const hex = INKS[colour] ?? colour;
-  return [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255);
+  if (!mixed.has(colour)) mixed.set(colour, [1, 3, 5].map((at) => parseInt((INKS[colour] ?? colour).slice(at, at + 2), 16) / 255));
+  return mixed.get(colour);
 }
 
 /** One ink thinned with another: blendInks('navy', 'cream', 0.3) is mostly navy. */

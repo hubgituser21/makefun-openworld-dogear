@@ -61,7 +61,7 @@ export function poseSurveyor(shapes, stand, walker, { holding = 0, riding = 0, b
   const beat = walker.stride * Math.PI * 2;
   const go = Math.min(1, walker.speed / 14) * (1 - riding);
   const bob = Math.abs(Math.sin(beat)) * bounce * go;
-  const body = chain(stand, turnY(walker.yaw), shift(0, 2.15 + bob, 0), turnX(walker.pitch), turnZ(walker.lean));
+  const body = chain(stand, turnY(walker.yaw), shift(0, 2.15 + bob, 0), turnX(walker.pitch), turnZ(riding ? 0 : walker.lean));
   const swing = Math.sin(beat) * 0.85 * go;
   const parts = [{ shape: shapes.coat, pose: chain(body, turnY(Math.sin(beat) * 0.09 * go)) }];
   for (const side of [-1, 1]) {

@@ -1,0 +1,66 @@
+/* Every card is a piece of cream paper laid on the picture: square corners, one hard shadow, big type. */
+:root { --cream: #fdf4de; --navy: #1c2a50; --coral: #e84b35; --teal: #14807a; --marigold: #f5a81c; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--cream); }
+#land { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#page { position: fixed; inset: 0; pointer-events: none; color: var(--navy); font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Trebuchet MS", sans-serif; font-size: calc(min(100vw / 1280, 100vh / 800) * 16); line-height: 1.08; }
+#page [hidden] { display: none !important; }
+.card { position: absolute; background: var(--cream); box-shadow: 0.3em 0.36em 0 rgba(28, 42, 80, .34); padding: .7em 1em; box-sizing: border-box; }
+.big { font-size: 2em; font-weight: 700; letter-spacing: .01em; }
+.mid { font-size: 1.32em; font-weight: 600; }
+.coral { color: var(--coral); }
+.teal { color: var(--teal); }
+kbd { font: inherit; display: inline-block; background: var(--navy); color: var(--cream); padding: .06em .42em .02em; margin-right: .36em; }
+
+#little-map { left: 1.6em; top: 1.6em; padding: .5em; }
+#little-map canvas { display: block; width: 19.5em; height: 13em; }
+#little-map .clock { display: flex; justify-content: space-between; padding: .4em .25em 0; font-size: 1.25em; font-weight: 600; }
+
+#stamps { right: 1.6em; top: 1.6em; text-align: right; max-width: 25em; }
+#stamps .big { font-size: 2.5em; }
+#stamps .mid { margin-top: .16em; }
+
+#news { left: 50%; top: 12.4em; transform: translateX(-50%); text-align: center; background: var(--navy); color: var(--cream); padding: .8em 1.6em .75em; white-space: nowrap; }
+#news .big { font-size: 2.5em; }
+#news .mid { opacity: .92; margin-top: .22em; }
+#news.word { background: var(--cream); color: var(--navy); top: auto; bottom: 10.6em; }
+#news.word .big { font-size: 1.5em; }
+#news.word .mid { font-size: 1.05em; color: var(--coral); }
+#news.tear { background: var(--coral); }
+
+#choice { left: 50%; bottom: 1.6em; transform: translateX(-50%); display: flex; padding: 0; white-space: nowrap; }
+#choice .way { padding: .7em 1.3em .62em; }
+#choice .way + .way { border-left: .28em solid var(--coral); }
+#choice .big { font-size: 2.1em; }
+#choice .fold { background: #ffe9b8; }
+
+#mutter { left: 50%; bottom: 8.4em; transform: translateX(-50%); font-size: 1.4em; font-weight: 700; padding: .4em .9em; white-space: nowrap; }
+#hint { left: 50%; bottom: 0; transform: translateX(-50%); }
+
+#slogan { left: 50%; top: 1.6em; transform: translateX(-50%); font-size: 1.62em; font-weight: 700; white-space: nowrap; padding: .5em .9em .42em; }
+#contents { left: 0; right: 0; bottom: 0; box-shadow: none; text-align: center; background: var(--navy); color: var(--cream); font-size: 1.32em; font-weight: 600; letter-spacing: .05em; padding: .5em 0 .42em; white-space: nowrap; }
+body.cover #choice { bottom: 4.1em; }
+
+#big-map, #last-page, #title-page { inset: 0; box-shadow: none; padding: 0; pointer-events: auto; }
+#big-map { background: #8fd0c4; }
+#big-map canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#routes { right: 1.6em; top: 1.6em; width: 25em; pointer-events: auto; }
+#routes .way { margin-top: .75em; padding: .5em .7em .45em; background: #fff; cursor: pointer; border-left: .5em solid #cfd6dd; }
+#routes .way.chosen { border-color: var(--coral); background: #ffe9b8; }
+#routes .way .big { font-size: 1.95em; }
+#lost { right: 1.6em; bottom: 1.6em; width: 25em; background: var(--navy); color: var(--cream); }
+#lost .big { font-size: 1.7em; color: #ffc04a; }
+#big-map .keys { left: 1.6em; bottom: 1.6em; font-size: 1.15em; font-weight: 600; }
+
+#title-page { background: none; }
+#title-page .words { position: absolute; left: 50%; bottom: 3em; transform: translateX(-50%); text-align: center; white-space: nowrap; padding: 1.1em 2em 1em; pointer-events: auto; }
+#title-page h1 { margin: 0; font-size: 5.4em; letter-spacing: .06em; line-height: .95; }
+#title-page p { margin: .5em 0 0; font-size: 1.32em; font-weight: 600; }
+#title-page .go { margin-top: .8em; font-size: 1.5em; font-weight: 700; color: var(--coral); }
+
+#last-page { background: #e6d3a6; }
+#last-page canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#last-page .words { position: absolute; right: 2em; top: 2em; bottom: 2em; width: 27em; background: var(--cream); box-shadow: 0.3em 0.36em 0 rgba(28, 42, 80, .34); padding: 1.3em 1.5em; box-sizing: border-box; overflow: hidden; }
+#last-page h1 { margin: 0 0 .3em; font-size: 2.35em; line-height: 1.02; }
+#last-page p { margin: 0 0 .9em; font-size: 1.22em; line-height: 1.22; }
+#last-page .line { display: flex; justify-content: space-between; gap: 1em; padding: .42em 0 .36em; border-top: .12em solid rgba(28, 42, 80, .2); font-size: 1.2em; font-weight: 600; }
+#last-page .line b { color: var(--coral); white-space: nowrap; }

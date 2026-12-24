@@ -2,6 +2,7 @@
 // what the folds do to water, wind and loose things, then feet, dog, neighbours, and what was found.
 import { flowRivers, fillRivers } from '../fold/rivers-stop-in-a-fold.js';
 import { pickUpLooseThings, rollLooseThings, scatterLooseThings } from '../fold/loose-things-roll-to-the-crease.js';
+import { setTheMills, turnTheMills } from '../fold/mills-stop-without-wind-or-water.js';
 import { tapeAcross, tearNear, wearTheCreases } from '../fold/third-fold-tears-the-paper.js';
 import { closeFold, letDown, moveFold, openMap, raise, reopen } from '../fold/raise-hold-close.js';
 import { stripAhead, whyNotFold } from '../fold/never-fold-where-you-stand.js';
@@ -47,6 +48,7 @@ export function setOut(country, from = 'station') {
     stamps: new Map(), target: null, chosen: null,
     secrets: hideSecrets(country), found: new Map(), hinted: new Set(), pictures: Object.fromEntries(PICTURES.map((p) => [p.id, p])),
     residents: settleResidents(country, chart), said: new Set(), herds: gatherHerds(),
+    mills: setTheMills(), plan: null,
     measured: noRoadsYet(), ride: freshLine(), ledger: [], diary: [], news: [], word: '', wordLeft: 0, looked: 0, ending: null,
   };
   journey.target = nextLandmark(journey, (mark) => foldedDistance(journey.folds, walker, mark));
@@ -161,6 +163,7 @@ export function passTime(journey, dt, { wish = { x: 0, z: 0 }, running = false }
   if (happened) answerTheFold(journey, happened, inHand);
   flowRivers(journey.water, folds, dt);
   journey.looseMoved = rollLooseThings(journey.loose, folds, country.heights, dt);
+  turnTheMills(journey, dt);
   if (walker.riding) {
     printTheLine(journey, ride(walker, wish, dt, journey));
     openMeasuredRoad(journey);

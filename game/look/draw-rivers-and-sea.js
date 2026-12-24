@@ -18,7 +18,7 @@ out vec4 colour;
 ${LIGHT_ON_PAPER_GLSL}
 void main() {
   int river = int(vWater.x + 0.5);
-  // `past`: how far inside the drained reach this water would be; the ends of the water are round.
+  // How far inside the drained reach this water would be. The ends of the water are round.
   float past = river < 3 ? min(vRun - uDry[river].x, uDry[river].y - vRun) : -100.0;
   if (past > 0.0) discard;
   float wide = max(fwidth(vMap.x), fwidth(vMap.y));

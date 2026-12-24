@@ -16,7 +16,7 @@ const COMPASS = { '0,1': 'EAST', '0,-1': 'WEST', '1,1': 'SOUTH', '1,-1': 'NORTH'
 export const bedsUnder = (folds) => RIVERS.map((river) => ({ block: whereItStops(river, folds.shut), from: whereItStops(river, folds.shut), to: Infinity }));
 
 /** How much a strip takes from the country, for choosing the kindest one. */
-const harm = (hid, tears) => (tears ? 8 : 0) + hid.towns.length * 5 + hid.landmarks.length * 3 + hid.rivers.length * 3 + hid.people.length + hid.bridges;
+export const harmOf = (hid, tears = false) => (tears ? 8 : 0) + hid.towns.length * 5 + hid.landmarks.length * 3 + hid.rivers.length * 3 + hid.people.length + hid.bridges;
 
 /** Strips between the walker and a goal: on each axis the widest one, and the one that hurts least. */
 export function stripsTowards(journey, goal, room = 40) {
@@ -37,7 +37,7 @@ export function stripsTowards(journey, goal, room = 40) {
         if (whyNotFold({ shut: folds.shut, lift: null }, strip, walker, folds.shut.length + 1)) continue;
         const hid = whatTheFoldHides(strip, country, residents);
         const tears = [strip.a, strip.b].some((at) => !journey.printedCreases.has(creaseKey(axis, at)) && wearOf(journey, axis, at) >= FOLDS_TO_TEAR - 1);
-        choices.push({ strip, hid, tears, harm: harm(hid, tears), width, heading: COMPASS[`${axis},${ahead ? 1 : -1}`] });
+        choices.push({ strip, hid, tears, harm: harmOf(hid, tears), width, heading: COMPASS[`${axis},${ahead ? 1 : -1}`] });
       }
     }
     if (choices.length === 0) continue;

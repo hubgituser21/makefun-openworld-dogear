@@ -7,7 +7,7 @@ import { clamp, mix } from '../land/map-sheet.js';
 const spot = blankFoldedPoint();
 
 export function createCamera(yaw = Math.PI) {
-  return { yaw, pitch: 0.2, back: 17, lens: 0.95, eye: [0, 0, 0], target: [0, 0, 0], at: null, settled: false };
+  return { yaw, pitch: 0.2, back: 17, lens: 0.95, eye: [0, 0, 0], target: [0, 0, 0], at: null, settled: false, mounted: 0 };
 }
 
 export function turnCamera(camera, dx, dy) {
@@ -26,17 +26,18 @@ export function frameTheDistance(camera, walker, dt, country, folds) {
   camera.at[1] = mix(camera.at[1], spot.y, ease * 0.6);
   camera.at[2] = mix(camera.at[2], spot.z, Math.min(1, ease * 1.6));
   const standing = folds.lift ? folds.lift.angle * (1 - 0.6 * folds.lift.tuck) : 0;
-  const fast = clamp((walker.speed - 12) / 26, 0, 1);
+  const fast = clamp((walker.speed - 10) / 26, 0, 1);
   const slow = camera.settled ? Math.min(1, 2.6 * dt) : 1;
-  camera.back = mix(camera.back, 17 + 7 * fast + 13 * standing, slow);
+  camera.back = mix(camera.back, 17 + 7 * fast + 13 * standing + (walker.riding ? 9 : 0), slow);
   camera.lens = mix(camera.lens, 0.95 + 0.14 * fast + 0.17 * standing, slow);
+  camera.mounted = mix(camera.mounted, walker.riding ? 4.2 : 0, slow);
   camera.settled = true;
   if (camera.photo) [camera.back, camera.lens] = [camera.photo.back, camera.photo.lens];
   const pitch = camera.pitch * (1 - 0.72 * standing);
   const [sin, cos] = [Math.sin(camera.yaw), Math.cos(camera.yaw)];
   const flat = Math.cos(pitch) * camera.back;
   const shoulder = camera.photo ? camera.photo.side : 2.2;
-  const pivot = [camera.at[0] - cos * shoulder, camera.at[1] + 5.4, camera.at[2] + sin * shoulder];
+  const pivot = [camera.at[0] - cos * shoulder, camera.at[1] + 5.4 + camera.mounted, camera.at[2] + sin * shoulder];
   camera.eye[0] = pivot[0] - sin * flat;
   camera.eye[1] = pivot[1] + Math.sin(pitch) * camera.back + 1.2;
   camera.eye[2] = pivot[2] - cos * flat;

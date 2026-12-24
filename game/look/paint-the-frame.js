@@ -34,6 +34,7 @@ export function createFramePainter(gl, { land, water, standing, figures, heights
     uPaper: makeTexture(gl, { ...plates.paper, inner: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE }),
     uLines: makeTexture(gl, { ...plates.lines, inner: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE }),
     uInk: makeTexture(gl, { data: plates.ink, inner: gl.R8, format: gl.RED, type: gl.UNSIGNED_BYTE, mipmaps: true }),
+    uHidden: makeTexture(gl, { data: plates.hidden, inner: gl.RG8, format: gl.RG, type: gl.UNSIGNED_BYTE, mipmaps: true }),
     uPocket: makeTexture(gl, { data: plates.pocket, inner: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE, mipmaps: true }),
   };
   const programs = [...Object.values(land.programs), ...Object.values(water.programs), ...Object.values(standing.programs), ...Object.values(figures.programs), sky.program];
@@ -62,6 +63,9 @@ export function createFramePainter(gl, { land, water, standing, figures, heights
       program.set('uPixel', (2 * Math.tan(scene.camera.lens / 2)) / gl.drawingBufferHeight);
       program.set('uDry', scene.dry.flatMap((bed) => [bed.from, bed.to]));
       program.set('uCrease', scene.crease ?? [0, 0, 0, 0]);
+      program.set('uTears', scene.torn.lines);
+      program.set('uTapes', scene.torn.tapes);
+      program.set('uBreeze', scene.breeze);
       program.set('uShadowNear', shadows.near.view);
       program.set('uShadowFar', shadows.far.view);
       program.set('uView', view);

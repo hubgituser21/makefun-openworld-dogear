@@ -17,7 +17,7 @@ layout(location = 2) in vec4 aPaper;
 layout(location = 3) in vec4 aSpot;
 layout(location = 4) in vec4 aCopy;
 uniform mat4 uView;
-uniform float uTime; uniform float uSway; uniform vec3 uEye;
+uniform float uTime; uniform float uSway; uniform float uBreeze; uniform vec3 uEye;
 ${FOLD_THE_LAND_GLSL}
 ${SEAM_RISE_GLSL}
 out vec3 vAt; out vec3 vNormal; out vec3 vPaper;
@@ -26,7 +26,7 @@ void main() {
   float c = cos(aSpot.w), s = sin(aSpot.w);
   vec3 p = vec3(c * aPlace.x + s * aPlace.z, aPlace.y, -s * aPlace.x + c * aPlace.z) * aCopy.x;
   vec3 n = vec3(c * aFacing.x + s * aFacing.z, aFacing.y, -s * aFacing.x + c * aFacing.z);
-  p.x += max(uSway, 0.0) * p.y * 0.045 * sin(uTime * 1.7 + aSpot.x * 0.05 + aSpot.y * 0.03);
+  p.x += max(uSway, 0.0) * p.y * (0.012 + 0.09 * uBreeze * uBreeze) * sin(uTime * (1.1 + uBreeze) + aSpot.x * 0.05 + aSpot.y * 0.03);
   // Things fold flat, like a pop-up book, as the crease swallows the ground under them.
   // Trees and sheaves duck out of the way of the lens.
   if (aCopy.x > 0.0 && uSway >= 0.0) p *= smoothstep(9.0, 24.0, distance(f.at.xz, uEye.xz));
@@ -55,8 +55,8 @@ export function createStandingPainter(gl) {
   const kinds = [];
   return {
     programs,
-    /** Add one shape and all its copies: [{ x, y, z, yaw, size, tint }]. */
-    add(shape, copies, { sways = 0, reach = Infinity } = {}) {
+    /** Add one shape and its copies [{ x, y, z, yaw, size, tint }], with room for more of them later. */
+    add(shape, copies, { sways = 0, room = copies.length } = {}) {
       const vertices = gl.createVertexArray();
       gl.bindVertexArray(vertices);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -66,10 +66,21 @@ export function createStandingPainter(gl) {
         gl.enableVertexAttribArray(slot);
         gl.vertexAttribPointer(slot, size, gl.FLOAT, false, stride, at);
       }
-      const data = new Float32Array(copies.length * COPY_FLOATS);
+      const data = new Float32Array(room * COPY_FLOATS);
       const buffer = gl.createBuffer();
-      const fill = () => copies.forEach((copy, i) => data.set([copy.x, copy.y, copy.z, copy.yaw, copy.size, ...inkRgb(copy.tint ?? 'cream')], i * COPY_FLOATS));
-      fill();
+      const fill = (list) => list.forEach((copy, i) => {
+        const [r, g, b] = inkRgb(copy.tint ?? 'cream');
+        const at = i * COPY_FLOATS;
+        data[at] = copy.x;
+        data[at + 1] = copy.y;
+        data[at + 2] = copy.z;
+        data[at + 3] = copy.yaw;
+        data[at + 4] = copy.size;
+        data[at + 5] = r;
+        data[at + 6] = g;
+        data[at + 7] = b;
+      });
+      fill(copies);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
       for (const [slot, at] of [[3, 0], [4, 16]]) {
@@ -78,14 +89,16 @@ export function createStandingPainter(gl) {
         gl.vertexAttribDivisor(slot, 1);
       }
       gl.bindVertexArray(null);
-      const kind = { vertices, corners: shape.length / SHAPE_FLOATS, copies: copies.length, sways, reach };
+      const kind = { vertices, corners: shape.length / SHAPE_FLOATS, copies: copies.length, sways };
       kinds.push(kind);
       return {
-        /** Send the copies again after some of them have moved. */
-        refresh() {
-          fill();
+        /** Send new places for the copies, as many as there are now. */
+        refresh(list) {
+          kind.copies = Math.min(room, list.length);
+          if (kind.copies === 0) return;
+          fill(list.length > room ? list.slice(0, room) : list);
           gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-          gl.bufferSubData(gl.ARRAY_BUFFER, 0, data);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, kind.copies * COPY_FLOATS);
         },
       };
     },
