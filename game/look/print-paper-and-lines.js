@@ -1,7 +1,7 @@
 // Two small printing plates the land is coloured from. The paper plate holds each region's colour and
 // number; the line plate holds distances to roads, rivers and the wheel's red line, so edges stay crisp
 // however close the camera comes.
-import { DEEP, WIDE, clamp, ease } from '../land/map-sheet.js';
+import { DEEP, WIDE, clamp, ease } from '../land/3-km-by-2-km.js';
 import { REGIONS, regionShares } from '../land/six-regions.js';
 import { noiseAt } from '../land/seeded-noise.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';

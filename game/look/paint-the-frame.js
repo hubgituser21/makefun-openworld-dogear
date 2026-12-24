@@ -2,7 +2,7 @@
 // Every program is told about the same folds here, so nothing can disagree about where the land is.
 import { blankFoldedPoint, foldTheLand, MOST_SHUT } from '../fold/fold-the-map-fold-the-land.js';
 import { TILE } from '../land/contours-cut-the-layers.js';
-import { CELL, COLUMNS, ROWS } from '../land/map-sheet.js';
+import { CELL, COLUMNS, ROWS } from '../land/3-km-by-2-km.js';
 import { lens, lookFrom, place, times } from './matrix.js';
 import { createSky, skyPapers } from './sky-of-cut-paper.js';
 import { sunAt } from '../play/daylight-runs-out.js';

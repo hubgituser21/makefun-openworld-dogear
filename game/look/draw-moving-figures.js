@@ -1,7 +1,7 @@
 // Draws the things that move by themselves: walkers, dogs, wheels, sails, the clip and the map in hand.
 // Each part is one paper shape with a matrix; the map in hand is folded by the same rule as the land.
 import { FOLD_THE_LAND_GLSL } from '../fold/fold-the-map-fold-the-land.js';
-import { DEEP, WIDE } from '../land/map-sheet.js';
+import { DEEP, WIDE } from '../land/3-km-by-2-km.js';
 import { SHAPE_FLOATS, paperShape } from './cut-paper-shapes.js';
 import { LIGHT_ON_PAPER_GLSL } from './light-on-paper.js';
 import { makeProgram } from './webgl-program.js';

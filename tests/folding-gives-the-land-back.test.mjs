@@ -6,7 +6,7 @@ import { blankFoldedPoint, foldTheLand, slideShut } from '../game/fold/fold-the-
 import { whyNotFold } from '../game/fold/never-fold-where-you-stand.js';
 import { closeFold, letDown, moveFold, openMap, raise, reopen } from '../game/fold/raise-hold-close.js';
 import { foldedDistance } from '../game/fold/walk-across-the-crease.js';
-import { DEEP, WIDE } from '../game/land/map-sheet.js';
+import { DEEP, WIDE } from '../game/land/3-km-by-2-km.js';
 import { depthAt, groundAt, printTheCountry } from '../game/land/print-the-country.js';
 import { seededRandom } from '../game/land/seeded-noise.js';
 import { sortSolids } from '../game/feel/walls-and-trunks-are-solid.js';

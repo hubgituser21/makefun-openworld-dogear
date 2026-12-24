@@ -17,12 +17,6 @@ function* walkTo(journey, spot) {
   yield* goTo(journey, spot, near(journey, spot));
 }
 
-/** Finish a half sign with the fold it was printed for. */
-function* finishSign(journey, sign, spot) {
-  yield* walkTo(journey, spot);
-  yield* shutStrip(journey, { axis: sign.axis, a: sign.a, b: sign.b });
-}
-
 export const MOMENTS = {
   /** Half the country is standing up, five stamps into the first morning. */
   cover(journey, layout, set) {
@@ -36,16 +30,23 @@ export const MOMENTS = {
     pass(journey, set('hold', 1.2));
     layout.cover();
   },
-  /** On the wheel across open country, a moment after a secret has come to light. */
+  /** Up the bed of a river that a fold has stopped, on the wheel, as old stepping stones come to light. */
   ride(journey, layout, set) {
     runSurvey(journey, surveyEverything(journey, { until: set('until', 5) }));
-    const sign = journey.secrets.find((s) => s.id === set.word('sign', 'sign17'));
-    const spot = sign.axis === 0 ? { x: sign.a - 70, y: sign.spots[0].y } : { x: sign.spots[0].x, y: sign.b + 70 };
-    runSurvey(journey, finishSign(journey, sign, spot));
-    journey.news = journey.news.filter((item) => item.kind === 'secret').slice(-1);
+    const stones = journey.secrets.find((s) => s.id === set.word('stones', 'sunken8'));
+    const [spot] = stones.spots;
+    const below = { x: spot.x + set('east', -8), y: spot.y + set('south', 118) };
+    runSurvey(journey, walkTo(journey, { x: below.x + set('bank', 48), y: below.y }));
+    // Wait on the bank until a boat is passing, and fold the river away behind it.
+    const passing = stones.run - set('boat', 26) - 30;
+    for (let n = 0; n < 60 && !journey.boats.some((one) => one.river === stones.river && Math.abs(one.run - passing) < 7); n += 1) pass(journey, 1);
+    runSurvey(journey, shutStrip(journey, { axis: 1, a: set('a', 1050), b: set('b', 1100) }));
+    pass(journey, set('drain', 5));
+    runSurvey(journey, goTo(journey, below, near(journey, below)));
     mountOrDismount(journey);
-    face(journey, set('yaw', 1.3), 0.2);
-    pass(journey, set('go', 5.2), { wish: { x: Math.sin(set('yaw', 1.3)), z: Math.cos(set('yaw', 1.3)) } });
+    runSurvey(journey, goTo(journey, spot, () => journey.found.has(stones.id)));
+    journey.news = journey.news.filter((item) => item.kind === 'secret').slice(-1);
+    pass(journey, set('go', 0.7), { wish: { x: Math.sin(journey.walker.yaw), z: Math.cos(journey.walker.yaw) } });
   },
   /** The big map in the middle of the second morning: where to, which way, and what would be lost. */
   map(journey, layout, set) {
@@ -74,10 +75,10 @@ export function stageMoment(name, journey, layout, query) {
   set.word = (key, fallback) => query.get(key) ?? fallback;
   MOMENTS[name](journey, layout, set);
   if (journey.ending) return;
-  const lens = { cover: [14, 1.46, 0.25, 5.6], ride: [24, 1.04, 0.115, 12] }[name];
+  const lens = { cover: [14, 1.46, 0.25, 5.6], ride: [28, 1.15, 0.07, 11] }[name];
   if (lens) {
     journey.camera.photo = { back: set('back', lens[0]), lens: set('lens', lens[1]), tilt: set('tilt', lens[2]), side: set('side', lens[3]) };
-    if (name === 'ride') journey.camera.yaw = set('look', 1.3);
+    if (name === 'ride') journey.camera.yaw = set('look', 3.55);
     passTime(journey, STEP);
   }
   planAtOnce(journey);

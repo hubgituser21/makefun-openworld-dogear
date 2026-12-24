@@ -3,7 +3,7 @@
 import { isDry } from '../fold/rivers-stop-in-a-fold.js';
 import { seamRise } from '../fold/seams-meet-at-the-crease.js';
 import { footHeight, printHills, slopeAt, smoothHeight } from './hills-of-stacked-paper.js';
-import { CELL, COLUMNS, ROWS, SEA, clamp } from './map-sheet.js';
+import { CELL, COLUMNS, ROWS, SEA, clamp } from './3-km-by-2-km.js';
 import { layRoads } from './roads-between-towns.js';
 import { cutRoadsIn } from './roads-cut-into-the-hills.js';
 import { REGIONS, regionIndexAt } from './six-regions.js';
@@ -25,7 +25,7 @@ export function printTheCountry() {
   return country;
 }
 
-/** The bridge under a map point, if there is one. */
+/** The bridge or row of stepping stones under a map point, if there is one. */
 export function bridgeAt(country, x, y) {
   for (const bridge of country.bridges) {
     const [dx, dy] = [x - bridge.x, y - bridge.y];
@@ -39,7 +39,7 @@ export function bridgeAt(country, x, y) {
 export function groundAt(country, folds, x, y) {
   const ground = footHeight(country.heights, x, y);
   const bridge = bridgeAt(country, x, y);
-  return Math.max(ground, bridge ? bridge.level + DECK.above : -Infinity) + seamRise(folds, country.heights, x, y);
+  return Math.max(ground, bridge ? bridge.level + (bridge.above ?? DECK.above) : -Infinity) + seamRise(folds, country.heights, x, y);
 }
 
 /** How deep the water is at a map point: 0 on land and on bridges. `beds` says which reaches are dry. */
@@ -54,7 +54,8 @@ export function depthAt(country, x, y, beds = null) {
 
 /** What the ground is like to walk on. */
 export function footingAt(country, x, y) {
-  if (bridgeAt(country, x, y)) return 'planks';
+  const bridge = bridgeAt(country, x, y);
+  if (bridge) return bridge.stones ? 'rock' : 'planks';
   if (country.roadAway(x, y) < 5 || country.measuredAway?.(x, y) < 5) return 'road';
   return REGIONS[regionIndexAt(x, y)].footing;
 }

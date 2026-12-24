@@ -1,7 +1,7 @@
 // The map in the corner. When the land stands up or closes, this one does the same in the same moment,
 // and it always shows as much country as is left between you and the edges.
 import { DAYS, clockText } from '../play/daylight-runs-out.js';
-import { DEEP, WIDE } from '../land/map-sheet.js';
+import { DEEP, WIDE } from '../land/3-km-by-2-km.js';
 import { routeInMind } from '../look/red-dashes-to-the-next-landmark.js';
 import { card, freshCanvas, write } from './cards-on-the-page.js';
 import { drawFoldedMap } from './draw-the-folded-map.js';

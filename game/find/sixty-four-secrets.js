@@ -1,6 +1,7 @@
 // What the map does not say. 24 signs printed in two halves far apart, 16 pictures too big to see until
-// the land stands up, 14 things buried where only a dog would look, and 10 lying on the beds of rivers.
-import { SEA } from '../land/map-sheet.js';
+// the land stands up, 14 things buried where only a dog would look, and 10 on the beds of rivers:
+// lamps, and stepping stones.
+import { SEA } from '../land/3-km-by-2-km.js';
 import { LANDMARKS, PLACES } from '../land/24-landmarks-9-towns.js';
 import { depthAt } from '../land/print-the-country.js';
 import { RIVERS, nearestRiver } from '../land/rivers-run-to-the-sea.js';
@@ -21,6 +22,13 @@ const SIGNS = 24;
 const BURIED = 14;
 const SUNKEN = 10;
 const slope = { x: 0, y: 0 };
+
+/** Stepping stones were laid where it was farthest to a bridge, or to the stones laid before. */
+function farthestFromACrossing(river, wet, crossings) {
+  const ends = [0, RIVERS[river].length, ...crossings.filter((one) => one.river === river).map((one) => one.run)];
+  const lonely = (point) => Math.min(...ends.map((run) => Math.abs(run - point.run)));
+  return wet.reduce((best, point) => (lonely(point) > lonely(best) ? point : best));
+}
 
 /** Every secret as { id, kind, spots, ... }; the same sheet is always printed with the same secrets. */
 export function hideSecrets(country) {
@@ -52,12 +60,15 @@ export function hideSecrets(country) {
     made += 1;
     secrets.push({ id: `buried${made}`, kind: 'buried', gives: made % 2 ? 'tape' : 'wire', spots: [spot] });
   }
+  const crossings = country.bridges.map(({ river, run }) => ({ river, run }));
   for (let n = 0; n < SUNKEN; n += 1) {
-    const river = RIVERS[n % 3];
-    const wet = river.line.filter((p) => p.level > SEA + 1 && p.run > 160);
-    const share = (Math.floor(n / 3) + 0.6) / (n % 3 === 0 ? 4 : 3);
-    const spot = wet[Math.min(wet.length - 1, Math.floor(share * wet.length))];
-    secrets.push({ id: `sunken${n + 1}`, kind: 'sunken', river: n % 3, run: spot.run, spots: [{ x: spot.x, y: spot.y }] });
+    const river = n % 3;
+    const wet = RIVERS[river].line.filter((p) => p.level > SEA + 1 && p.run > 160);
+    const share = (Math.floor(n / 3) + 0.6) / (river === 0 ? 4 : 3);
+    const gives = n % 2 ? 'stones' : 'lamp';
+    const spot = gives === 'stones' ? farthestFromACrossing(river, wet, crossings) : wet[Math.min(wet.length - 1, Math.floor(share * wet.length))];
+    if (gives === 'stones') crossings.push({ river, run: spot.run });
+    secrets.push({ id: `sunken${n + 1}`, kind: 'sunken', gives, river, run: spot.run, spots: [{ x: spot.x, y: spot.y }] });
   }
   return secrets;
 }

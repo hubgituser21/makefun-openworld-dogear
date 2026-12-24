@@ -3,7 +3,7 @@
 import { isDry } from '../fold/rivers-stop-in-a-fold.js';
 import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
 import { TEAR_HALF, tearUnder } from '../fold/third-fold-tears-paper.js';
-import { CELL, COLUMNS, DEEP, MARGIN, ROWS, WIDE, clamp } from '../land/map-sheet.js';
+import { CELL, COLUMNS, DEEP, MARGIN, ROWS, WIDE, clamp } from '../land/3-km-by-2-km.js';
 import { depthAt } from '../land/print-the-country.js';
 import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { solidRound } from '../feel/walls-and-trunks-are-solid.js';

@@ -1,6 +1,6 @@
 // Cuts the hills out of paper. Every grid triangle is sliced along the contour lines that cross it: the
 // tops become flat layers, and along each contour stands a thin wall, the edge of the sheet above.
-import { CELL, COLUMNS, LAYER, ROWS, SEA, clamp } from './map-sheet.js';
+import { CELL, COLUMNS, LAYER, ROWS, SEA, clamp } from './3-km-by-2-km.js';
 import { SEA_ID } from './rivers-run-to-the-sea.js';
 
 const ACROSS = COLUMNS + 1;

@@ -1,6 +1,6 @@
 // The laws of folding. A fold that would trap somebody, cross an old one or need a clip you do not have
 // is refused, with the reason in words.
-import { CREASE_EVERY, DEEP, WIDE, clamp } from '../land/map-sheet.js';
+import { CREASE_EVERY, DEEP, WIDE, clamp } from '../land/3-km-by-2-km.js';
 
 export const NARROWEST = CREASE_EVERY;
 export const WIDEST = 1200;

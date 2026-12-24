@@ -1,4 +1,4 @@
-// Water, gravity, wind, shade, neighbours, herds, roads, paper and secrets: fold the land and check that
+// Water, boats, gravity, wind, shade, neighbours, herds, roads, paper and secrets: fold the land and check that
 // each of them really does something else than before, and goes back when the fold is opened.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -8,6 +8,7 @@ import { isInShade, windAt } from '../game/fold/standing-land-stops-wind.js';
 import { foldedDistance } from '../game/fold/walk-across-the-crease.js';
 import { tearUnder } from '../game/fold/third-fold-tears-paper.js';
 import { findTheWay } from '../game/find/route-over-folded-land.js';
+import { crossingAt } from '../game/find/stepping-stones-cross-for-good.js';
 import { placeById } from '../game/land/24-landmarks-9-towns.js';
 import { depthAt, printTheCountry } from '../game/land/print-the-country.js';
 import { RIVERS } from '../game/land/rivers-run-to-the-sea.js';
@@ -46,6 +47,48 @@ test('water: a tucked river runs dry below the fold and comes back', () => {
   wait(journey, 8);
   assert.ok(!isDryBeside(journey.water, 0, mill));
   assert.ok(depthAt(country, bed.x, bed.y, journey.water) > 1.9);
+});
+
+test('boats: they queue above a stopped river, lie down below it, and float again', () => {
+  const [journey] = at('ferrybell');
+  wait(journey, 5);
+  shut(journey, 1, 1050, 1100);
+  wait(journey, 6);
+  const mine = journey.boats.filter((boat) => boat.river === 1);
+  const { block } = journey.water[1];
+  const below = mine.filter((boat) => boat.run > block && RIVERS[1].line.find((p) => p.run >= boat.run).level > 5);
+  assert.ok(below.length > 0 && below.every((boat) => boat.aground === 1), 'all aground below the fold');
+  assert.ok(mine.filter((boat) => boat.run < block).every((boat) => boat.aground === 0), 'all afloat above it');
+  assert.ok(journey.diary.some((entry) => entry.kind === 'dry' && entry.big === `3 RIVERS STOP: ${journey.boats.filter((boat) => boat.aground === 1).length} BOATS AGROUND`), journey.diary.map((entry) => entry.big).join(' | '));
+  const lay = below[0].run;
+  wait(journey, 5);
+  assert.equal(below[0].run, lay, 'a boat on a dry bed goes nowhere');
+  open(journey);
+  wait(journey, 12);
+  assert.ok(below.every((boat) => boat.aground === 0));
+  assert.notEqual(below[0].run, lay);
+});
+
+test('stepping stones: found on a dry bed, they cross the river for good and save what they say', () => {
+  const journey = setOut(country);
+  journey.clips = 3;
+  const stones = journey.secrets.find((s) => s.id === 'sunken8');
+  const [spot] = stones.spots;
+  const [near, far] = [-46, 46].map((t) => crossingAt(stones).over(t));
+  const over = () => findTheWay(journey.chart, country, { folds: { shut: [], lift: null }, water: null, tears: [] }, near, far).metres;
+  const round = over();
+  assert.ok(depthAt(country, spot.x, spot.y, journey.water) > 1.9, 'too deep to wade');
+  Object.assign(journey.walker, near);
+  shut(journey, 1, 1050, 1100);
+  assert.ok(!journey.found.has(stones.id));
+  Object.assign(journey.walker, { x: spot.x, y: spot.y });
+  wait(journey, 4);
+  assert.ok(journey.found.has(stones.id));
+  open(journey);
+  wait(journey, 12);
+  assert.equal(depthAt(country, spot.x, spot.y, journey.water), 0, 'dry feet, though the river is back');
+  assert.ok(Math.abs(round - over() - stones.saves) <= 10, `said ${stones.saves}, saves ${round - over()}`);
+  assert.ok(depthAt(country, spot.x, spot.y, setOut(country).water) > 1.9, 'a new survey starts without them');
 });
 
 test('gravity: loose things roll down standing land and home again when it lies flat', () => {

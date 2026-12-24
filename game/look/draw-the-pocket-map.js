@@ -1,6 +1,6 @@
 // The map the surveyor carries: the same country, the same roads, the same names, drawn once on a
 // canvas. It is the sheet in their hands, the little map in the corner and the big map on the table.
-import { DEEP, LAYER, WIDE } from '../land/map-sheet.js';
+import { DEEP, LAYER, WIDE } from '../land/3-km-by-2-km.js';
 import { smoothHeight } from '../land/hills-of-stacked-paper.js';
 import { LANDMARKS, TOWNS } from '../land/24-landmarks-9-towns.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';

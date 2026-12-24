@@ -1,6 +1,6 @@
 // The height of the land: raw ground, cut by rivers, levelled under places, laid flat at the sheet's
 // margin, and then read as a stack of paper layers. Feet and hills ask the same triangles.
-import { CELL, COLUMNS, DEEP, LAYER, MARGIN, ROWS, SEA, WIDE, clamp, ease, mix } from './map-sheet.js';
+import { CELL, COLUMNS, DEEP, LAYER, MARGIN, ROWS, SEA, WIDE, clamp, ease, mix } from './3-km-by-2-km.js';
 import { PLACES } from './24-landmarks-9-towns.js';
 import { mapRivers, settleRivers } from './rivers-run-to-the-sea.js';
 import { rawGround } from './six-regions.js';

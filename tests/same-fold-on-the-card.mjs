@@ -10,7 +10,7 @@ try {
     const { SEAM_RISE_GLSL, seamRise } = await import('./fold/seams-meet-at-the-crease.js');
     const { raise, closeFold, moveFold, openMap } = await import('./fold/raise-hold-close.js');
     const { makeProgram, makeTexture } = await import('./look/webgl-program.js');
-    const { COLUMNS, ROWS } = await import('./land/map-sheet.js');
+    const { COLUMNS, ROWS } = await import('./land/3-km-by-2-km.js');
     const { country } = globalThis.dogear;
     const gl = document.createElement('canvas').getContext('webgl2');
     const ask = makeProgram(gl, 'ask', 'layout(location=0) in vec2 aAt; out vec4 vAt;' + FOLD_THE_LAND_GLSL + SEAM_RISE_GLSL

@@ -1,6 +1,6 @@
 // Paper remembers. A crease turns white on its first fold, goes soft on its second, and on the third it
 // tears: a gorge right through the country that stays for good, to be walked round, folded over or taped.
-import { CREASE_EVERY, DEEP, MARGIN, WIDE, clamp } from '../land/map-sheet.js';
+import { CREASE_EVERY, DEEP, MARGIN, WIDE, clamp } from '../land/3-km-by-2-km.js';
 
 export const FOLDS_TO_TEAR = 3;
 export const MOST_TEARS = 4;

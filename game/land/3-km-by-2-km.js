@@ -1,4 +1,4 @@
-// The size of the printed sheet the whole country lives on. Distances are metres on the map.
+// The printed sheet the whole country lives on is 3 km wide and 2 km deep. Distances are metres on the map.
 
 /** The sheet runs from (0, 0) in the north-west to (WIDE, DEEP) in the south-east. */
 export const WIDE = 3000;

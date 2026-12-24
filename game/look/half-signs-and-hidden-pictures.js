@@ -1,7 +1,7 @@
 // Two printings the names plate does not mention. In one, 24 signs are cut in half and printed far apart,
 // each half against its own crease. In the other, pictures a hundred paces wide that show only on land
 // that is standing up.
-import { DEEP, WIDE } from '../land/map-sheet.js';
+import { DEEP, WIDE } from '../land/3-km-by-2-km.js';
 import { PICTURES } from '../find/sixty-four-secrets.js';
 
 const SIGN_ROUND = 27;

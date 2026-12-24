@@ -1,10 +1,10 @@
 // One thing at a time. News waits its turn on a single card: what was found, stamped, stopped or torn,
 // always with the number that was worked out for it.
 
-const SECONDS = { secret: 6, stamp: 5.5, fold: 4.5, tear: 6, word: 4.6, road: 5, day: 5 };
+const SECONDS = { secret: 6, stamp: 5.5, fold: 4.5, dry: 4.5, tear: 6, word: 4.6, road: 5, day: 5 };
 const MOST_WAITING = 4;
 
-/** kind: secret, stamp, fold, tear, word, road or day. */
+/** kind: secret, stamp, fold, dry, tear, word, road or day. */
 export function tell(journey, kind, big, small = '') {
   const { news } = journey;
   if (news.some((item) => item.big === big)) return;

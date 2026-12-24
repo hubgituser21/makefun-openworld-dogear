@@ -21,13 +21,15 @@ export function sortSolids(country) {
   };
   for (const thing of country.growing.things) if (ROOM[thing.kind]) put(thing.x, thing.y, ROOM[thing.kind] * thing.size);
   for (const mark of LANDMARKS) put(mark.x, mark.y, solidRound(mark));
-  return { pushOut: (folds, point, body) => pushOutOfThings(squares, folds, point, body) };
+  // `lying` is whatever has come to rest in the way for now, such as a boat on a dry bed.
+  const solids = { lying: [], pushOut: (folds, point, body) => pushOutOfThings([...(squares.get(key(point.x, point.y)) ?? []), ...solids.lying], folds, point, body) };
+  return solids;
 }
 
 /** Push a map point { x, y } out of whatever it has walked into. Returns true on a bump. */
-function pushOutOfThings(squares, folds, point, body = 1.2) {
+function pushOutOfThings(things, folds, point, body = 1.2) {
   let bumped = false;
-  for (const thing of squares.get(key(point.x, point.y)) ?? []) {
+  for (const thing of things) {
     const [dx, dy] = [point.x - thing.x, point.y - thing.y];
     const away = Math.hypot(dx, dy);
     const room = thing.r + body;

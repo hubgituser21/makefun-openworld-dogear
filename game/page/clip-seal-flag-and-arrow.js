@@ -1,6 +1,6 @@
 // The small marks on the paper map: the clip that bites a crease, the seal of a stamped landmark, the
 // flag of a secret and the arrow that is you.
-import { DEEP, WIDE } from '../land/map-sheet.js';
+import { DEEP, WIDE } from '../land/3-km-by-2-km.js';
 import { cssInk } from '../look/paper-palette.js';
 import { foldOnPaper } from './fold-on-paper.js';
 

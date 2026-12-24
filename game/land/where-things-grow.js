@@ -1,6 +1,6 @@
 // Scatters the small things of each region where they belong: never on a road, in a river, on a slope
 // too steep to stand on, or in somebody's square.
-import { DEEP, MARGIN, SEA, WIDE } from './map-sheet.js';
+import { DEEP, MARGIN, SEA, WIDE } from './3-km-by-2-km.js';
 import { layerHeight, slopeAt } from './hills-of-stacked-paper.js';
 import { LANDMARKS, START, TOWNS } from './24-landmarks-9-towns.js';
 import { nearestRiver } from './rivers-run-to-the-sea.js';

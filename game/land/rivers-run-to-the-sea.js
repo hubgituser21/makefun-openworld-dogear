@@ -1,6 +1,6 @@
 // Three rivers, each a line from its spring to the sea. The water only ever steps down, so the bed is
 // cut into whatever ground stands in its way, and any reach can be asked how far it is from the spring.
-import { CELL, COLUMNS, ROWS, SEA, WIDE, DEEP } from './map-sheet.js';
+import { CELL, COLUMNS, ROWS, SEA, WIDE, DEEP } from './3-km-by-2-km.js';
 
 export const RIVERS = [
   {

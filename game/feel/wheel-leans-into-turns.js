@@ -1,6 +1,6 @@
 // The measuring wheel: three men high, slow to start and slow to stop. It leans into a turn like a coin,
 // flies along roads, sinks in snow and mud, and no gate or river will take it.
-import { keepOnSheet } from '../land/map-sheet.js';
+import { keepOnSheet } from '../land/3-km-by-2-km.js';
 import { stepAcross } from '../fold/walk-across-the-crease.js';
 import { tearUnder } from '../fold/third-fold-tears-paper.js';
 import { restOnGround } from './steps-with-weight.js';

@@ -3,7 +3,7 @@
 import { FOLD_THE_LAND_GLSL } from '../fold/fold-the-map-fold-the-land.js';
 import { SEAM_RISE_GLSL } from '../fold/seams-meet-at-the-crease.js';
 import { LAND_STRIDE, SLOPE_SCALE } from '../land/contours-cut-the-layers.js';
-import { CELL, DEEP, LAYER, WIDE } from '../land/map-sheet.js';
+import { CELL, DEEP, LAYER, WIDE } from '../land/3-km-by-2-km.js';
 import { LIGHT_ON_PAPER_GLSL } from './light-on-paper.js';
 import { LINE_REACH } from './print-paper-and-lines.js';
 import { MAP_SIGNS_GLSL } from './signs-a-map-maker-stamps.js';
@@ -54,6 +54,19 @@ const vec3 CORAL = vec3(0.910, 0.294, 0.208);
 const float LAYER = ${LAYER.toFixed(2)};
 const float REACH = ${LINE_REACH.toFixed(1)};
 
+// The mud of a riverbed, dried into plates: 0 on a crack, more inside a plate.
+float plates(vec2 p) {
+  vec2 at = floor(p);
+  float one = 9.0, two = 9.0;
+  for (int j = -1; j <= 1; j += 1) for (int i = -1; i <= 1; i += 1) {
+    vec2 cell = at + vec2(i, j);
+    vec2 heart = cell + 0.5 + 0.42 * sin(vec2(dot(cell, vec2(12.7, 31.1)), dot(cell, vec2(26.9, 18.3))));
+    float away = distance(heart, p);
+    if (away < one) { two = one; one = away; } else two = min(two, away);
+  }
+  return two - one;
+}
+
 void main() {
   float wide = max(fwidth(vMap.x), fwidth(vMap.y));
   bool cut = vEdge.x > 0.5;
@@ -103,6 +116,13 @@ void main() {
     ink = mix(ink, NAVY, (0.20 + 0.20 * page) * (1.0 - smoothstep(bar, bar + max(wide, 0.05), line)) / max(1.0, wide * 0.6) * (cut ? melt : 1.0));
   }
   ink = mix(ink, mix(vec3(0.93, 0.83, 0.60), ink, 0.25), 1.0 - smoothstep(9.0, 22.0, river));
+  if (river < 8.0 && !cut && wide < 1.4) {
+    // The bed: covered by water all day, and seen only when a fold has stopped the river.
+    float bed = (1.0 - smoothstep(5.0, 8.0, river)) * (1.0 - smoothstep(0.7, 1.4, wide));
+    float crack = plates(vMap / 7.5 + 0.3 * grain(vMap / 5.0)) * 7.5;
+    ink = mix(ink, vec3(0.90, 0.80, 0.62), 0.7 * bed);
+    ink = mix(ink, vec3(0.42, 0.33, 0.30), 0.75 * bed * (1.0 - smoothstep(0.22, 0.42 + wide, crack)));
+  }
   ink = mix(ink, mix(CREAM, ink, 0.25), smoothstep(0.90, 0.98, lines.a));
   float soft = max(wide, 0.18);
   ink = mix(ink, mix(CREAM, ink, 0.2), 1.0 - smoothstep(6.5, 6.5 + soft, road));

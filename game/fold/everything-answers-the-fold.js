@@ -1,8 +1,9 @@
 // One fold, and the whole country answers. Paper wears and tears, mills lose their wind or water, rivers
-// stop, half signs meet, apples roll, neighbours complain and herds find the new road; every moment, in
+// stop and their boats lie down, half signs meet, apples roll, neighbours complain and herds find the new road; every moment, in
 // this order, and each by its own rule.
 import { lookForSecrets } from '../find/a-fold-finds-secrets.js';
 import { flowRivers } from './rivers-stop-in-a-fold.js';
+import { letBoatsDrift } from './boats-lie-down-on-a-dry-bed.js';
 import { turnTheMills } from './mills-need-wind-or-water.js';
 import { letHerdsDrift } from '../play/herds-follow-the-new-roads.js';
 import { letResidentsWalk, remark } from '../play/residents-remark-on-your-folds.js';
@@ -52,6 +53,7 @@ export function everythingAnswersTheFold(journey, dt, happened, fold) {
   if (happened === 'shut') whenItShuts(journey);
   if (happened === 'open' && fold) whenItOpens(journey, fold);
   flowRivers(journey.water, folds, dt);
+  letBoatsDrift(journey, dt);
   journey.looseMoved = rollLooseThings(journey.loose, folds, country.heights, dt);
   turnTheMills(journey, dt);
   letResidentsWalk(journey.residents, journey, dt);

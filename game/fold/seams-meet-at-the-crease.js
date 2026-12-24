@@ -1,7 +1,7 @@
 // When a fold closes, a hillside can land against a valley. The two edges bend towards each other until
 // they meet halfway, so there is always ground to walk on across a seam. As before: once in script for
 // feet, once in GLSL for the land, the same sums.
-import { CELL, COLUMNS, ROWS } from '../land/map-sheet.js';
+import { CELL, COLUMNS, ROWS } from '../land/3-km-by-2-km.js';
 import { smoothHeight } from '../land/hills-of-stacked-paper.js';
 
 /** How far from the seam the ground still bends. */

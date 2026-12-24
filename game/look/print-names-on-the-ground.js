@@ -1,5 +1,5 @@
 // The lettering. Names are printed on the land itself, so a standing country can be read like a page.
-import { DEEP, MARGIN, WIDE } from '../land/map-sheet.js';
+import { DEEP, MARGIN, WIDE } from '../land/3-km-by-2-km.js';
 import { LANDMARKS, TOWNS } from '../land/24-landmarks-9-towns.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
 

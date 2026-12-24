@@ -1,10 +1,11 @@
 // The end: the whole atlas with every stamp in its place, the roads you made, the tears you left, and the
 // ledger of your folds read back to you, line by line.
 import { isTuckedAway } from '../fold/what-the-fold-hides.js';
-import { DEEP, WIDE } from '../land/map-sheet.js';
+import { DEEP, WIDE } from '../land/3-km-by-2-km.js';
 import { TOWNS } from '../land/24-landmarks-9-towns.js';
 import { cssInk } from '../look/paper-palette.js';
 import { DAYS } from '../play/daylight-runs-out.js';
+import { ENDINGS } from '../play/endings-from-what-stays-folded.js';
 import { ALL_STAMPS } from '../play/stamps-fill-the-atlas.js';
 import { PAR_FOLDS } from '../play/three-day-survey.js';
 import { card, freshCanvas, write } from './cards-on-the-page.js';
@@ -62,10 +63,10 @@ export function layLastPage(page, pocket) {
         [`${measured.roads.length} NEW ROADS`, `${(measured.metres / 1000).toFixed(1)} KM`],
         ['SECRETS', `${found.size}/${secrets.length}`],
         [tears.length ? 'TEARS FOR GOOD' : 'SAVED ON FOOT', tears.length || `${(cost.saved / 1000).toFixed(1)} KM`],
-        ...heaviest(ledger, 2).map(([says, time]) => [says.replace(/^the /, '').toUpperCase(), hours(time)]),
+        ...heaviest(ledger, 3).map(([says, time]) => [says.replace(/^the /, '').toUpperCase(), hours(time)]),
       ];
       write(title, ending.title);
-      write(words, `<div class="stamped">${stamps}/${ALL_STAMPS} <span>STAMPS</span></div><p>${ending.text}</p>${rows.map(([what, much]) => `<div class="line"><span>${what}</span><b>${much}</b></div>`).join('')}<p style="margin-top:1em" class="teal">DAY ${ending.day} OF ${DAYS} &nbsp;<kbd>N</kbd>NEW SHEET</p>`);
+      write(words, `<div class="stamped">${stamps}/${ALL_STAMPS} <span>STAMPS</span></div><div class="which">ENDING ${ENDINGS.findIndex((one) => one.id === ending.id) + 1} OF ${ENDINGS.length}</div><p>${ending.text}</p>${rows.map(([what, much]) => `<div class="line"><span>${what}</span><b>${much}</b></div>`).join('')}<p style="margin-top:1em" class="teal">DAY ${ending.day} OF ${DAYS} &nbsp;<kbd>N</kbd>NEW SHEET</p>`);
       const { pen, w, h } = freshCanvas(canvas);
       const scale = Math.min((w * 0.625) / WIDE, (h * 0.8) / DEEP);
       const left = { shut: journey.folds.shut, lift: null };

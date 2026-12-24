@@ -1,12 +1,14 @@
 // How a secret is found: by a fold that makes two half signs meet, by standing the land up and reading it,
 // by digging where the dog stops, or by walking down into a river that a fold has stopped. Each find says
 // what it is worth, and the number is worked out on the spot.
+import { isDry } from '../fold/rivers-stop-in-a-fold.js';
 import { isOnStandingLand } from '../fold/standing-land-stops-wind.js';
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
-import { isDry } from '../fold/rivers-stop-in-a-fold.js';
 import { creaseKey } from '../fold/third-fold-tears-paper.js';
 import { tell } from '../play/news-of-the-moment.js';
 import { findTheWay } from './route-over-folded-land.js';
+import { setTheStonesUpright } from './stepping-stones-cross-for-good.js';
+import { RIVERS } from '../land/rivers-run-to-the-sea.js';
 
 /** A picture can be read when it stands no higher and no farther to the side than this. */
 const READABLE = { high: 560, wide: 300 };
@@ -44,7 +46,11 @@ const REWARDS = {
     journey.foldReach += LONGER_WIRE;
     return [`FOLDS NOW REACH ${journey.foldReach} M`, 'A LONGER WIRE FOR YOUR CLIPS, SAYS DOGEAR'];
   },
-  sunken(journey) {
+  sunken(journey, secret) {
+    if (secret.gives === 'stones') {
+      secret.saves = setTheStonesUpright(journey, secret);
+      return [`SAVES ${secret.saves} M`, `STEPPING STONES CROSS ${RIVERS[secret.river].name.toUpperCase().replace(/^THE /, '')} FOR GOOD`];
+    }
     journey.dusk += LAMP_MINUTES / 60;
     return [`${LAMP_MINUTES} MORE MINUTES OF LIGHT`, 'A LAMP FROM THE BED OF A STOPPED RIVER'];
   },

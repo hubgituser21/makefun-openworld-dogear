@@ -1,6 +1,6 @@
 // Road-building. A road does not climb every layer it meets: its own height is evened out along its
 // length, and the hillside is cut or banked to meet it, so it runs as a smooth ribbon up the slope.
-import { CELL, COLUMNS, ROWS, clamp, ease, mix } from './map-sheet.js';
+import { CELL, COLUMNS, ROWS, clamp, ease, mix } from './3-km-by-2-km.js';
 import { smoothHeight } from './hills-of-stacked-paper.js';
 
 const EVERY = 4;

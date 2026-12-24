@@ -1,5 +1,5 @@
 // Six countries on one sheet: where each lies, what its paper is, and how its ground is shaped.
-import { clamp, ease, SEA } from './map-sheet.js';
+import { clamp, ease, SEA } from './3-km-by-2-km.js';
 import { noiseAt, ridgeNoise, roughNoise } from './seeded-noise.js';
 
 /** x, y: the heart of the region. wide, deep: how far it reaches. paper: the colour it is printed on. */

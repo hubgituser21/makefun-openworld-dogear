@@ -3,7 +3,7 @@
 import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
 import { seamRise } from '../fold/seams-meet-at-the-crease.js';
 import { FOOTING } from '../feel/steps-with-weight.js';
-import { DEEP, WIDE, clamp } from '../land/map-sheet.js';
+import { DEEP, WIDE, clamp } from '../land/3-km-by-2-km.js';
 import { footHeight } from '../land/hills-of-stacked-paper.js';
 import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { cutDog, poseDog } from './dog-with-a-folded-ear.js';
@@ -15,6 +15,7 @@ import { cutMovingParts, poseMovingParts, raiseLandmarks } from './landmarks-on-
 import { poseMapInHands } from './map-in-both-hands.js';
 import { shift } from './matrix.js';
 import { gatherTheCrowd } from './neighbours-herds-and-loose-things.js';
+import { floatTheBoats, layTheStones } from './paper-boats-and-stepping-stones.js';
 import { releaseTheScraps } from './paper-scraps-show-the-wind.js';
 import { createRouteDashes, routeInMind } from './red-dashes-to-the-next-landmark.js';
 import { standOn } from './stand-on-the-folded-land.js';
@@ -36,6 +37,8 @@ export function raiseEverything(gl, country, journey) {
     standing,
     landmarks: raiseLandmarks(standing, country),
     crowd: gatherTheCrowd(standing, journey),
+    boats: floatTheBoats(standing, journey),
+    stones: layTheStones(standing, country, journey.secrets),
     dashes: createRouteDashes(standing, country),
     flags: createSecretFlags(standing, country),
     scraps: releaseTheScraps(standing),
@@ -85,6 +88,8 @@ export function createComposer(gl, country, things) {
       const dt = clamp(journey.time - before, 0, 0.1);
       before = journey.time;
       things.crowd.refresh(journey);
+      things.boats(journey);
+      things.stones(journey);
       things.landmarks.showStamps(journey.stamps);
       things.flags(journey);
       const way = journey.ending ? null : routeInMind(journey);

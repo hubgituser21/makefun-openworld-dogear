@@ -6,6 +6,7 @@ import { createCamera, frameTheDistance, lookingFrom, slideCamera } from '../fee
 import { placeById } from '../land/24-landmarks-9-towns.js';
 import { everythingAnswersTheFold } from '../fold/everything-answers-the-fold.js';
 import { fillRivers } from '../fold/rivers-stop-in-a-fold.js';
+import { launchBoats } from '../fold/boats-lie-down-on-a-dry-bed.js';
 import { pickUpLooseThings, scatterLooseThings } from '../fold/loose-things-roll-to-the-crease.js';
 import { setTheMills, turnTheMills } from '../fold/mills-need-wind-or-water.js';
 import { tapeAcross, tearNear } from '../fold/third-fold-tears-paper.js';
@@ -16,8 +17,9 @@ import { createDog, runBeside } from '../feel/dog-runs-beside.js';
 import { pointTheEar } from '../feel/ear-points-at-secrets.js';
 import { sortSolids } from '../feel/walls-and-trunks-are-solid.js';
 import { hideSecrets, PICTURES } from '../find/sixty-four-secrets.js';
+import { layTheStonesDown } from '../find/stepping-stones-cross-for-good.js';
 import { chartTheWays } from '../find/route-over-folded-land.js';
-import { clamp } from '../land/map-sheet.js';
+import { clamp } from '../land/3-km-by-2-km.js';
 import { groundAt } from '../land/print-the-country.js';
 import { MORNING, letDaylightRun, sunAt } from './daylight-runs-out.js';
 import { handInTheAtlas } from './endings-from-what-stays-folded.js';
@@ -36,12 +38,13 @@ export function setOut(country, from = 'station') {
   const start = placeById(from);
   const walker = createWalker(start.x, start.y);
   country.measuredAway = () => 40;
+  layTheStonesDown(country);
   const chart = chartTheWays(country);
   const journey = {
     country, chart, walker, solids: sortSolids(country),
     time: 0, day: 1, hour: MORNING, dusk: 20, sun: sunAt(MORNING), wind: { x: 1, z: 0, force: 0.5 },
     folds: openMap(), clips: clipsFor(0), foldWidth: 300, foldReach: FIRST_REACH, foldsMade: 0, strip: null, planned: null,
-    water: fillRivers(), loose: scatterLooseThings(country), wear: new Map(), printedCreases: new Set(), tears: [], tape: 2,
+    water: fillRivers(), boats: launchBoats(), loose: scatterLooseThings(country), wear: new Map(), printedCreases: new Set(), tears: [], tape: 2,
     satchel: { apple: 0, snowball: 0, stone: 0, bottle: 0 },
     dog: createDog(walker), camera: createCamera(), holding: 0,
     stamps: new Map(), target: null, chosen: null,

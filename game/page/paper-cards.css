@@ -75,6 +75,7 @@ body.cover #news, body.cover #mutter { display: none; }
 #last-page h1 { position: absolute; left: .55em; top: .5em; margin: 0; font-size: 3.05em; line-height: 1; white-space: nowrap; }
 #last-page .stamped { white-space: nowrap; font-size: 5.3em; font-weight: 700; line-height: .95; color: var(--coral); margin-bottom: .12em; }
 #last-page .stamped span { font-size: .38em; margin-left: -.35em; }
+#last-page .which { font-size: 2.3em; font-weight: 700; color: var(--teal); margin: .1em 0 .25em; }
 #last-page p { margin: 0 0 .7em; font-size: 1.72em; line-height: 1.16; font-weight: 600; }
 #last-page .line { display: flex; justify-content: space-between; gap: 1em; padding: .42em 0 .34em; border-top: .1em solid rgba(28, 42, 80, .2); font-size: 1.74em; white-space: nowrap; font-weight: 600; }
 #last-page .line b { color: var(--coral); white-space: nowrap; }

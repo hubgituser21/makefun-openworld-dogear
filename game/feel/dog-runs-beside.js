@@ -1,6 +1,6 @@
 // Dogear the dog keeps company: he runs a little ahead when you hurry, sits when you stop, and hangs back
 // from a crease that is about to go.
-import { keepOnSheet } from '../land/map-sheet.js';
+import { keepOnSheet } from '../land/3-km-by-2-km.js';
 import { stepAcross, foldedDistance } from '../fold/walk-across-the-crease.js';
 import { slideShut } from '../fold/fold-the-map-fold-the-land.js';
 import { restOnGround } from './steps-with-weight.js';

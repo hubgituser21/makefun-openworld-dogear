@@ -1,6 +1,6 @@
 // Where the surveyor holds the map: out in front, north side up like the land itself, tilted so that both
 // they and we can read it. It is folded by the same function as the country, only much smaller.
-import { DEEP, WIDE } from '../land/map-sheet.js';
+import { DEEP, WIDE } from '../land/3-km-by-2-km.js';
 import { chain, grow, shift, turnX, turnY } from './matrix.js';
 
 /** `stand` is the surveyor's place, `holding` how far the map is raised, `wide` its width in metres. */

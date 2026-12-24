@@ -2,7 +2,7 @@
 // each kind of ground has its own step, and every paper layer is a small hop.
 import { stepAcross } from '../fold/walk-across-the-crease.js';
 import { tearUnder } from '../fold/third-fold-tears-paper.js';
-import { keepOnSheet } from '../land/map-sheet.js';
+import { keepOnSheet } from '../land/3-km-by-2-km.js';
 
 /** pace: share of full speed. stride: metres per double step. bounce: how high the body rides. */
 export const FOOTING = {

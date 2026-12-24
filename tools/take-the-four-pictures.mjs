@@ -7,7 +7,7 @@ import { openEdge } from './edge.mjs';
 
 const PICTURES = [
   ['01-half-the-country-stands-up.jpg', 'cover'],
-  ['02-riding-the-measuring-wheel.jpg', 'ride'],
+  ['02-riding-up-a-river-that-stopped.jpg', 'ride'],
   ['03-walk-round-or-fold.jpg', 'map'],
   ['04-the-atlas-with-a-town-missing.jpg', 'end'],
 ];

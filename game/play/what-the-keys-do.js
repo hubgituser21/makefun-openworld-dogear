@@ -1,7 +1,7 @@
 // Which key asks for what. F raises the land or lets it down, E clips it shut, R opens a fold, G the
 // wheel, M the map; everything else is feet.
 import { WIDEST, NARROWEST } from '../fold/never-fold-where-you-stand.js';
-import { CREASE_EVERY, clamp } from '../land/map-sheet.js';
+import { CREASE_EVERY, clamp } from '../land/3-km-by-2-km.js';
 import { handInTheAtlas } from './endings-from-what-stays-folded.js';
 import { chooseStrip, clipTheFold, mountOrDismount, openFold, pinchTheMap, useTheFreeHand } from './three-day-survey.js';
 

@@ -1,7 +1,7 @@
 // The survey's ledger. For each fold: where it was, how long it stayed shut, how many metres it saved you
 // and what the country went without. The last page of the atlas is read straight from here.
 import { sayWhatGoes, whatTheFoldHides } from '../fold/what-the-fold-hides.js';
-import { CREASE_EVERY } from '../land/map-sheet.js';
+import { CREASE_EVERY } from '../land/3-km-by-2-km.js';
 import { HOURS_A_SECOND } from './daylight-runs-out.js';
 
 export const lineName = (axis, at) => (axis === 0 ? `LINE ${String(Math.round((at / CREASE_EVERY) * 5) / 10).padStart(2, '0')}` : `LINE ${String.fromCharCode(64 + Math.floor(at / 100))}${at % 100 ? '+' : ''}`);

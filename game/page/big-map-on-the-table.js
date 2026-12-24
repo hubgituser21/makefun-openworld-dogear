@@ -4,7 +4,7 @@ import { harmOf, kilometres, weighNow } from '../find/walk-or-fold-route-costs.j
 import { planAtOnce } from '../find/keep-the-route-fresh.js';
 import { whatTheFoldHides } from '../fold/what-the-fold-hides.js';
 import { whyNotFold } from '../fold/never-fold-where-you-stand.js';
-import { CREASE_EVERY, DEEP, WIDE, clamp } from '../land/map-sheet.js';
+import { CREASE_EVERY, DEEP, WIDE, clamp } from '../land/3-km-by-2-km.js';
 import { LANDMARKS } from '../land/24-landmarks-9-towns.js';
 import { arrivalText, clockText } from '../play/daylight-runs-out.js';
 import { mutter } from '../play/three-day-survey.js';

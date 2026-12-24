@@ -5,7 +5,7 @@ import { STAND_BACK, whyNotFold } from '../fold/never-fold-where-you-stand.js';
 import { foldedDistance } from '../fold/walk-across-the-crease.js';
 import { findTheWay } from '../find/route-over-folded-land.js';
 import { weighNow } from '../find/walk-or-fold-route-costs.js';
-import { CREASE_EVERY, DEEP, WIDE } from '../land/map-sheet.js';
+import { CREASE_EVERY, DEEP, WIDE } from '../land/3-km-by-2-km.js';
 import { LANDMARKS, TOWNS, placeById } from '../land/24-landmarks-9-towns.js';
 import { depthAt } from '../land/print-the-country.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';

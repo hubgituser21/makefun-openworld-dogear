@@ -1,7 +1,7 @@
 // The camera walks behind, but it looks at the far country: it opens wider with speed, climbs to show the
 // horizon from high ground, and steps back and tilts up when the land rises.
 import { blankFoldedPoint, foldTheLand } from '../fold/fold-the-map-fold-the-land.js';
-import { clamp, mix } from '../land/map-sheet.js';
+import { clamp, mix } from '../land/3-km-by-2-km.js';
 
 const spot = blankFoldedPoint();
 

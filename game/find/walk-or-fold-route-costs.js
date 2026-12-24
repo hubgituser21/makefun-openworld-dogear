@@ -4,7 +4,7 @@ import { whyNotFold, STAND_BACK } from '../fold/never-fold-where-you-stand.js';
 import { whereItStops } from '../fold/rivers-stop-in-a-fold.js';
 import { sayWhatGoes, whatTheFoldHides } from '../fold/what-the-fold-hides.js';
 import { FOLDS_TO_TEAR, creaseKey, wearOf } from '../fold/third-fold-tears-paper.js';
-import { CREASE_EVERY } from '../land/map-sheet.js';
+import { CREASE_EVERY } from '../land/3-km-by-2-km.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
 import { solidRound } from '../feel/walls-and-trunks-are-solid.js';
 import { asIfShut } from './unfold-a-point.js';

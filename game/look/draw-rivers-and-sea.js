@@ -1,6 +1,6 @@
 // Draws water as strips of teal paper with a cream edge. A river is cut along its own line, so its banks
 // are smooth at any distance; past the place where a fold has stopped it, only the bed is left.
-import { DEEP, WIDE } from '../land/map-sheet.js';
+import { DEEP, WIDE } from '../land/3-km-by-2-km.js';
 import { groundOnTheCard, groundVertex } from './draw-the-layered-land.js';
 import { LIGHT_ON_PAPER_GLSL } from './light-on-paper.js';
 import { LINE_REACH } from './print-paper-and-lines.js';

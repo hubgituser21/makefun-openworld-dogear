@@ -1,6 +1,6 @@
 // What hands do to the map: raise a country, hold it standing, close it under a clip, let it down, or
 // open an old fold again. Only one fold is ever in the hands; finished ones lie shut under their clips.
-import { ease } from '../land/map-sheet.js';
+import { ease } from '../land/3-km-by-2-km.js';
 import { slideShut } from './fold-the-map-fold-the-land.js';
 
 const RAISE_SECONDS = 1.9;

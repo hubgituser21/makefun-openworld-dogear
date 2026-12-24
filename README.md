@@ -29,7 +29,8 @@ of light, one clip to begin with, and ten endings that depend on what you leave 
 | `Space` | pick up what lies at your feet, or tape a tear |
 | `H`, `L` | hand the atlas in, sound off and on |
 
-**What answers a fold.** Rivers stop and their beds can be walked. Mills lose their wind or their water.
+**What answers a fold.** Rivers stop, their paper boats lie down in the mud and their beds can be walked; set
+the old stepping stones upright and you can cross there for good. Mills lose their wind or their water.
 Apples and snowballs roll to the crease. Herds and neighbours take the new road, or complain. Half signs on
 the ground meet and become one of 64 secrets; others can only be read while the land is standing. The third
 fold along the same line tears the paper for good, unless you carry tape. The wheel prints a red line
