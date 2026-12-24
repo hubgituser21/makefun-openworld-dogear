@@ -10,22 +10,22 @@ export const REGIONS = [
   },
   {
     id: 'wood', name: 'FOXING WOOD', x: 440, y: 760, wide: 520, deep: 420, paper: '#86ab4b', footing: 'leaf',
-    shape: (x, y) => 20 + 62 * roughNoise(x / 240, y / 240, 23, 4),
+    shape: (x, y) => 20 + 62 * roughNoise(x / 270, y / 270, 23, 3),
   },
   {
     id: 'fells', name: 'WATERMARK FELLS', x: 1430, y: 260, wide: 720, deep: 330, paper: '#e6eee9', footing: 'snow',
-    shape: (x, y) => 24 + 150 * ridgeNoise(x / 420, y / 380, 37, 4) * (0.12 + 0.88 * ease(60, 330, y)),
+    shape: (x, y) => 24 + 138 * ridgeNoise(x / 470, y / 420, 37, 2) * (0.12 + 0.88 * ease(60, 330, y)),
   },
   {
     id: 'canyons', name: 'GUTTER CANYONS', x: 2560, y: 640, wide: 560, deep: 500, paper: '#ee9670', footing: 'rock',
     shape: (x, y) => {
-      const n = noiseAt(x / 215, y / 190, 53) * 0.72 + noiseAt(x / 90, y / 90, 59) * 0.28;
+      const n = noiseAt(x / 225, y / 200, 53) * 0.78 + noiseAt(x / 105, y / 105, 59) * 0.22;
       return 16 + 46 * ease(0.42, 0.5, n) + 36 * ease(0.6, 0.66, n) + 6 * noiseAt(x / 60, y / 60, 61);
     },
   },
   {
     id: 'bleedwater', name: 'BLEEDWATER', x: 2280, y: 1660, wide: 760, deep: 360, paper: '#79c3a6', footing: 'mud',
-    shape: (x, y) => SEA - 13 + 34 * roughNoise(x / 190, y / 150, 71, 4) + 8 * ease(1750, 1450, y) - 16 * ease(1840, 1990, y),
+    shape: (x, y) => SEA - 13 + 34 * roughNoise(x / 200, y / 160, 71, 3) + 8 * ease(1750, 1450, y) - 16 * ease(1840, 1990, y),
   },
   {
     id: 'flats', name: 'VELLUM FLATS', x: 680, y: 1660, wide: 720, deep: 330, paper: '#f6e6c4', footing: 'salt',

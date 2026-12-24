@@ -4,6 +4,7 @@ import { seamRise } from '../fold/seams-meet-at-the-crease.js';
 import { footHeight, printHills, smoothHeight } from './hills-of-stacked-paper.js';
 import { CELL, COLUMNS, ROWS, SEA, clamp } from './map-sheet.js';
 import { layRoads } from './roads-between-towns.js';
+import { cutRoadsIn } from './roads-cut-into-the-hills.js';
 import { REGIONS, regionIndexAt } from './six-regions.js';
 import { plantTheLand, roadFinder } from './where-things-grow.js';
 
@@ -14,6 +15,7 @@ const DECK = { half: 6.5, long: 25, above: 3.4 };
 export function printTheCountry() {
   const { heights, rivers } = printHills();
   const { roads, bridges } = layRoads(heights);
+  cutRoadsIn(heights, rivers, roads);
   const growing = plantTheLand(heights, roads);
   return { heights, rivers, roads, bridges, growing, roadAway: roadFinder(roads) };
 }

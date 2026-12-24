@@ -1,7 +1,7 @@
 // Two small printing plates the land is coloured from. The paper plate holds each region's colour and
 // number; the line plate holds distances to roads, rivers and the wheel's red line, so edges stay crisp
 // however close the camera comes.
-import { DEEP, WIDE, clamp } from '../land/map-sheet.js';
+import { DEEP, WIDE, clamp, ease } from '../land/map-sheet.js';
 import { REGIONS, regionShares } from '../land/six-regions.js';
 import { noiseAt } from '../land/seeded-noise.js';
 import { RIVERS } from '../land/rivers-run-to-the-sea.js';
@@ -34,17 +34,19 @@ export function printPaperPlate() {
       const se = shares[(cj + 1) * across + ci + 1];
       const torn = 0.1 * noiseAt(i / 9, j / 9, 401);
       let best = 0;
+      let second = 0;
       let most = -1;
+      let next = -1;
       for (let r = 0; r < REGIONS.length; r += 1) {
         const share = (nw[r] * (1 - u) + ne[r] * u) * (1 - v) + (sw[r] * (1 - u) + se[r] * u) * v + (r % 2 ? torn : -torn) * 0.5;
-        if (share > most) {
-          most = share;
-          best = r;
-        }
+        if (share > most) [next, second, most, best] = [most, best, share, r];
+        else if (share > next) [next, second] = [share, r];
       }
+      // Two papers meet in a narrow wash, not on a hard line.
+      const over = 0.5 * (1 - ease(0, 0.09, most - next));
       const wash = 0.955 + 0.09 * noiseAt(i / 60, j / 60, 409);
       const at = (j * PLATE_WIDE + i) * 4;
-      for (let c = 0; c < 3; c += 1) data[at + c] = clamp(Math.round(inks[best][c] * wash * 255), 0, 255);
+      for (let c = 0; c < 3; c += 1) data[at + c] = clamp(Math.round((inks[best][c] * (1 - over) + inks[second][c] * over) * wash * 255), 0, 255);
       data[at + 3] = best * 40;
     }
   }

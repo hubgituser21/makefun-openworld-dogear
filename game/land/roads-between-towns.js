@@ -73,6 +73,20 @@ function plan(map, start, goal) {
   return cells.reverse();
 }
 
+/** Pull a planned line taut: every point moves towards its neighbours, the ends stay. */
+function pullTaut(points, times) {
+  let line = points;
+  for (let n = 0; n < times; n += 1) line = line.map((p, i) => (i === 0 || i === line.length - 1 ? p : [0, 1].map((c) => p[c] * 0.4 + (line[i - 1][c] + line[i + 1][c]) * 0.3)));
+  return line;
+}
+
+/** The nearest spot of an earlier road, so a joining road ends on it and not beside it. */
+function joinTo(roads, end) {
+  let best = null;
+  for (const road of roads) for (const p of road.line) if (Math.hypot(p[0] - end[0], p[1] - end[1]) < (best ? best.away : 26)) best = { away: Math.hypot(p[0] - end[0], p[1] - end[1]), p };
+  return best ? [...best.p] : end;
+}
+
 /** Cut the corners off a line until it bends like a road. */
 export function roundCorners(points, times) {
   let line = points;
@@ -102,7 +116,10 @@ export function layRoads(heights) {
     // Only the new stretches are drawn; a road that joins another does not print it twice.
     let stretch = [];
     const finish = () => {
-      if (stretch.length > 1) roads.push({ from: one, to: other, line: roundCorners(stretch, 2) });
+      if (stretch.length > 1) {
+        const ends = [joinTo(roads, stretch[0]), joinTo(roads, stretch[stretch.length - 1])];
+        roads.push({ from: one, to: other, line: roundCorners(pullTaut([ends[0], ...stretch.slice(1, -1), ends[1]], 4), 3) });
+      }
       stretch = [];
     };
     cells.forEach((k, i) => {

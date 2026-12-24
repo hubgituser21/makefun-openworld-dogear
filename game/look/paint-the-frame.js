@@ -25,7 +25,7 @@ function invert(m) {
   return out;
 }
 
-export function createFramePainter(gl, { land, standing, figures, heights, plates }) {
+export function createFramePainter(gl, { land, water, standing, figures, heights, plates }) {
   const sky = createSky(gl);
   const shadows = createShadows(gl);
   const textures = {
@@ -35,7 +35,7 @@ export function createFramePainter(gl, { land, standing, figures, heights, plate
     uInk: makeTexture(gl, { data: plates.ink, inner: gl.R8, format: gl.RED, type: gl.UNSIGNED_BYTE, mipmaps: true }),
     uPocket: makeTexture(gl, { data: plates.pocket, inner: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE, mipmaps: true }),
   };
-  const programs = [...Object.values(land.programs), ...Object.values(standing.programs), ...Object.values(figures.programs), sky.program];
+  const programs = [...Object.values(land.programs), ...Object.values(water.programs), ...Object.values(standing.programs), ...Object.values(figures.programs), sky.program];
   const shut = new Float32Array(MOST_SHUT * 4);
   const spot = blankFoldedPoint();
   let papers = skyPapers(8);
@@ -58,6 +58,7 @@ export function createFramePainter(gl, { land, standing, figures, heights, plate
       program.set('uSkyLow', papers.low);
       program.set('uSkyHigh', papers.high);
       program.set('uTime', scene.time);
+      program.set('uPixel', (2 * Math.tan(scene.camera.lens / 2)) / gl.drawingBufferHeight);
       program.set('uDry', scene.dry);
       program.set('uCrease', scene.crease ?? [0, 0, 0, 0]);
       program.set('uShadowNear', shadows.near.view);
@@ -108,7 +109,7 @@ export function createFramePainter(gl, { land, standing, figures, heights, plate
         shadows.begin(sheet);
         tellEveryProgram(sheet.view, scene);
         lendTextures(land.programs.shadow);
-        land.paintLand(land.programs.shadow, sees(sheet.view, folds));
+        land.paint(land.programs.shadow, sees(sheet.view, folds));
         lendTextures(standing.programs.shadow);
         standing.paint(standing.programs.shadow);
         figures.paint(figures.programs.shadow, scene.figures);
@@ -121,10 +122,10 @@ export function createFramePainter(gl, { land, standing, figures, heights, plate
       sky.program.use();
       sky.program.set('uAway', invert(times(lens(camera.lens, wide / tall, 0.6, 9000), lookFrom([0, 0, 0], [camera.target[0] - camera.eye[0], camera.target[1] - camera.eye[1], camera.target[2] - camera.eye[2]]))));
       sky.paint();
-      lendTextures(land.programs.land);
-      land.paintLand(land.programs.land, sees(view, folds));
-      lendTextures(land.programs.water);
-      land.paintWater();
+      lendTextures(land.programs.paint);
+      land.paint(land.programs.paint, sees(view, folds));
+      lendTextures(water.programs.paint);
+      water.paint();
       lendTextures(standing.programs.paint);
       standing.paint(standing.programs.paint);
       lendTextures(figures.programs.paint);

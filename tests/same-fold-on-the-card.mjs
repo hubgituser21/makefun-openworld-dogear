@@ -10,6 +10,7 @@ try {
     const { SEAM_RISE_GLSL, seamRise } = await import('./fold/seams-meet-at-the-crease.js');
     const { raise, closeFold, moveFold, openMap } = await import('./fold/raise-hold-close.js');
     const { makeProgram, makeTexture } = await import('./look/webgl-program.js');
+    const { COLUMNS, ROWS } = await import('./land/map-sheet.js');
     const { country } = globalThis.dogear;
     const gl = document.createElement('canvas').getContext('webgl2');
     const ask = makeProgram(gl, 'ask', 'layout(location=0) in vec2 aAt; out vec4 vAt;' + FOLD_THE_LAND_GLSL + SEAM_RISE_GLSL
@@ -19,7 +20,7 @@ try {
     const input = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, input); gl.bufferData(gl.ARRAY_BUFFER, spots, gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     const output = gl.createBuffer(); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, output); gl.bufferData(gl.TRANSFORM_FEEDBACK_BUFFER, 64000, gl.STREAM_READ);
-    const heights = makeTexture(gl, { width: 301, height: 201, data: country.heights, inner: gl.R32F, format: gl.RED, type: gl.FLOAT, smooth: false });
+    const heights = makeTexture(gl, { width: COLUMNS + 1, height: ROWS + 1, data: country.heights, inner: gl.R32F, format: gl.RED, type: gl.FLOAT, smooth: false });
     const report = [];
     const walker = { x: 1500, y: 1300 };
     for (const [strips, seconds, closing] of [[[], 0, 0], [[[1, 500, 900]], 1.2, 0], [[[1, 500, 900]], 5, 0], [[[1, 500, 900]], 5, 1.1], [[[1, 500, 900], [0, 1900, 2300]], 5, 0.8], [[[0, 400, 1000], [1, 1500, 1700], [0, 1800, 2050]], 5, 9]]) {

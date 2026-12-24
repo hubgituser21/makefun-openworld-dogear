@@ -4,7 +4,7 @@
 export const WIDE = 3000;
 export const DEEP = 2000;
 /** The land is measured on a grid of squares this wide, and every crease runs along that grid. */
-export const CELL = 10;
+export const CELL = 5;
 export const COLUMNS = WIDE / CELL;
 export const ROWS = DEEP / CELL;
 /** One layer of paper: hills are stacks of these. */
