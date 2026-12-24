@@ -1,0 +1,53 @@
+// Prints the whole country once, in order: hills and rivers, then roads, then everything that grows, and
+// answers the questions walkers ask about the ground.
+import { seamRise } from '../fold/seams-meet-at-the-crease.js';
+import { footHeight, printHills, smoothHeight } from './hills-of-stacked-paper.js';
+import { CELL, COLUMNS, ROWS, SEA, clamp } from './map-sheet.js';
+import { layRoads } from './roads-between-towns.js';
+import { REGIONS, regionIndexAt } from './six-regions.js';
+import { plantTheLand, roadFinder } from './where-things-grow.js';
+
+/** Water deeper than this stops a walker. */
+export const WADE = 1.9;
+const DECK = { half: 6.5, long: 25, above: 3.4 };
+
+export function printTheCountry() {
+  const { heights, rivers } = printHills();
+  const { roads, bridges } = layRoads(heights);
+  const growing = plantTheLand(heights, roads);
+  return { heights, rivers, roads, bridges, growing, roadAway: roadFinder(roads) };
+}
+
+/** The bridge under a map point, if there is one. */
+export function bridgeAt(country, x, y) {
+  for (const bridge of country.bridges) {
+    const [dx, dy] = [x - bridge.x, y - bridge.y];
+    const [c, s] = [Math.cos(bridge.yaw), Math.sin(bridge.yaw)];
+    if (Math.abs(dx * c + dy * s) < DECK.long && Math.abs(-dx * s + dy * c) < DECK.half) return bridge;
+  }
+  return null;
+}
+
+/** Where feet stand at a map point, seams and bridges included. */
+export function groundAt(country, folds, x, y) {
+  const ground = footHeight(country.heights, x, y);
+  const bridge = bridgeAt(country, x, y);
+  return Math.max(ground, bridge ? bridge.level + DECK.above : -Infinity) + seamRise(folds, country.heights, x, y);
+}
+
+/** How deep the water is at a map point: 0 on land and on bridges. `dryFrom` is each river's last wet metre. */
+export function depthAt(country, x, y, dryFrom = null) {
+  if (bridgeAt(country, x, y)) return 0;
+  const k = Math.round(clamp(y / CELL, 0, ROWS)) * (COLUMNS + 1) + Math.round(clamp(x / CELL, 0, COLUMNS));
+  const { away, river, run, level } = country.rivers;
+  let water = SEA;
+  if (away[k] < 24 && level[k] > SEA + 0.4) water = dryFrom && run[k] > dryFrom[river[k]] ? -Infinity : level[k];
+  return Math.max(0, water - smoothHeight(country.heights, x, y));
+}
+
+/** What the ground is like to walk on. */
+export function footingAt(country, x, y) {
+  if (bridgeAt(country, x, y)) return 'planks';
+  if (country.roadAway(x, y) < 5) return 'road';
+  return REGIONS[regionIndexAt(x, y)].footing;
+}
